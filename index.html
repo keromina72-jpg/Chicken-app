@@ -246,7 +246,7 @@ let PN='';
 function pnDraw(){const e=$('#pnl');if(!e)return;if(!PN){e.classList.remove('show');e.innerHTML='';document.body.style.overflow='';return}const y=e.scrollTop;document.body.style.overflow='hidden';e.classList.add('show');e.innerHTML=`<div class="pb"><div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="sec" style="margin:0" onclick="closePn()">✕ إغلاق</button></div>${PN=='weigh'?vWeigh():vProg()}</div>`;e.scrollTop=y}
 function openPn(k){if(k=='weigh'&&!WD.edit&&!WD.date)WD=wdNew(WD.mode);PN=k;pnDraw();$('#pnl').scrollTop=0}
 function closePn(){if(PN=='weigh'&&WD.edit)WD=wdNew(WD.mode);PN='';pnDraw()}
-function go(t){PN='';tab=t;render()}
+function go(t){PN='';if(t!='daily')DN=null;tab=t;render()}
 function toggleMore(){$('#sheet').classList.toggle('show')}
 let _lt=null;
 function render(){
@@ -299,10 +299,11 @@ function hero(){const d=days(),N=S.chicks||0;
  if(!d.length)return '<div class="hero"><div class="sm">دورة جديدة 🐣</div><div class="big" style="font-size:28px">ابدأ باليوم صفر</div><div class="sm">اكتب عدد الكتاكيت وسجّل أول يوم من الفورم تحت</div></div>';
  const dead=sum(d,e=>e.dead),alive=N-dead,L=d[d.length-1],feed=sum(d,e=>e.feed),w=[...d].reverse().find(e=>e.w),pct=N?Math.round(alive/N*100):0;
  return `<div class="hero"><div class="sm">${esc(L.date)}</div><div style="font-size:22px;font-weight:800">يوم ${L.n} من الدورة 🐔</div><div class="big">${f0(alive)} <span style="font-size:18px;font-weight:500">فرخة حالياً</span></div><div class="pbar"><i style="width:${pct}%"></i></div><div class="sm">الحيّة ${pct}% من ${f0(N)} كتكوت</div><div class="tiles"><div class="tile"><span class="sm">نافق</span><b>${f0(dead)}</b></div><div class="tile"><span class="sm">علف (كجم)</span><b>${f0(feed)}</b></div><div class="tile"><span class="sm">آخر وزن (جم)</span><b>${w?f0(w.w):'—'}</b></div></div></div>`}
-function vDaily(){const d=days(),n=d.length?d[d.length-1].n+1:0;
+let DN=null;
+function recDay(n){DN=n;go('daily')}
+function vDaily(){const d=days(),st=vstart();let n=d.length?d[d.length-1].n+1:(st!=null?Math.min(45,Math.max(0,Math.round((Date.parse(today())-st)/864e5))):0);if(DN!=null)n=DN;
 return `<div class="card" style="max-width:760px;margin-inline:auto"><h2>تسجيل اليوم</h2><div class="g">
 <label>اليوم في الدورة<input id="fn" type="number" value="${n}"></label>
-<label>التاريخ<input id="fd" type="date" value="${today()}"></label>
 ${(S.chicks&&S.days.length)?'':`<label>عدد الكتاكيت<input id="fc" type="number" inputmode="numeric" value="${S.chicks||''}"></label>`}
 <label>العلف (كجم)<input id="ff" type="number" step="any" inputmode="decimal"></label>
 <label>النافق<input id="fx" type="number" inputmode="numeric"></label>
@@ -320,14 +321,16 @@ function saveDay(){const n=parseInt($('#fn').value);if(isNaN(n)||n<0)return toas
  const meds=[];document.querySelectorAll('.mr').forEach(r=>{const q=num(r.querySelector('.mq').value);if(q<=0)return;const v=r.querySelector('.ms').value,w=r.querySelector('.mw').value;
   if(r.dataset.man=='1'){const nm=r.querySelector('.mn').value.trim();if(nm)meds.push({name:nm,q,u:r.querySelector('.mu2').value,w,man:1})}
   else{const m=S.meds.find(x=>x.id==v);if(m){m.left=Math.max(0,+(m.left-q).toFixed(4));meds.push({id:m.id,name:m.name,q,u:m.u,w})}}});
- rm(n);S.days.push({n,date:$('#fd').value||today(),feed:num($('#ff').value),dead:num($('#fx').value),w:num($('#fw').value),t:num($('#ft').value)||null,h:num($('#fh').value)||null,v:$('#fv').value.trim(),meds});
- {const vv=$('#fv').value.trim();if(vv){const pl=vplan(),it=pl.find(x=>!x.done&&(vv.includes(x.n)||x.n.includes(vv)));if(it){it.done=$('#fd').value||today();S.vp=pl}}}
+ if(vstart()==null){S.cfg=S.cfg||{};S.cfg.start=new Date(Date.parse(today())-n*864e5).toISOString().slice(0,10)}
+ const dd=vdate(n)||today();DN=null;
+ rm(n);S.days.push({n,date:dd,feed:num($('#ff').value),dead:num($('#fx').value),w:num($('#fw').value),t:num($('#ft').value)||null,h:num($('#fh').value)||null,v:$('#fv').value.trim(),meds});
+ {const vv=$('#fv').value.trim();if(vv){const pl=vplan(),it=pl.find(x=>!x.done&&(vv.includes(x.n)||x.n.includes(vv)));if(it){it.done=dd;S.vp=pl}}}
  save().then(ok=>{if(ok!==false){toast('تم الحفظ ✓');go('home')}})}
 function editDay(n){const e=S.days.find(x=>x.n==n);if(!e)return;
- zf('تعديل يوم '+e.n,[['n','اليوم في الدورة','number',e.n],['d','التاريخ','date',e.date],['f','العلف (كجم)','number',e.feed||''],['x','النافق','number',e.dead||''],['w','متوسط الوزن (جم)','number',e.w||''],['t','حرارة العنبر (°م)','number',e.t||''],['h','الرطوبة (%)','number',e.h||''],['v','التحصين','text',e.v||'']],o=>{
+ zf('تعديل يوم '+e.n,[['n','اليوم في الدورة','number',e.n],['f','العلف (كجم)','number',e.feed||''],['x','النافق','number',e.dead||''],['w','متوسط الوزن (جم)','number',e.w||''],['t','حرارة العنبر (°م)','number',e.t||''],['h','الرطوبة (%)','number',e.h||''],['v','التحصين','text',e.v||'']],o=>{
   const nn=parseInt(o.n);if(isNaN(nn)||nn<0){toast('اكتب رقم اليوم');return false}
   if(nn!=e.n&&S.days.some(x=>x.n==nn)){toast('يوم '+nn+' متسجل قبل كده');return false}
-  e.n=nn;e.date=o.d||e.date;e.feed=num(o.f);e.dead=num(o.x);e.w=num(o.w);e.t=num(o.t)||null;e.h=num(o.h)||null;
+  e.n=nn;e.date=vdate(nn)||e.date;e.feed=num(o.f);e.dead=num(o.x);e.w=num(o.w);e.t=num(o.t)||null;e.h=num(o.h)||null;
   const vv=o.v.trim();e.v=vv;
   if(vv){const pl=vplan(),it=pl.find(x=>!x.done&&(vv.includes(x.n)||x.n.includes(vv)));if(it){it.done=e.date;S.vp=pl}}
   save();render();toast('اتعدل ✓')},'حفظ التعديل')}
@@ -374,23 +377,30 @@ function feedBoxes(d,alive){
  const row3=`<div class="card noprint" style="padding:10px"><div class="mu" style="font-size:13px;margin-bottom:6px">كام كجم علف للفرخة من كل نوع (عدد الفراخ ${f0(N)})</div><div class="g" style="grid-template-columns:repeat(3,1fr)">${inp(0,'بادي (كجم/فرخة)')}${inp(1,'نامي (كجم/فرخة)')}${inp(2,'ناهي (كجم/فرخة)')}</div><small class="mu">العلف المسجل بيتحسب بالترتيب: بادي لحد ما يخلص حصته، وبعدها نامي، وبعدها ناهي. الشكارة 50 كجم.</small></div>`;
  return row1+row2+row3}
 let TS='days';
-function vTable(){const d=days();if(!d.length)return '<div class="card"><p class="mu">لسه مفيش تسجيلات. سجّل أول يوم من تبويب اليومية.</p></div>'+vWg();
+function startCard(own){const st=vstart();
+ if(st!=null)return `<div class="card"><div class="li" style="flex-wrap:wrap"><span>📅 اليوم صفر: <b>${vdate(0)}</b><br><small class="mu">اليوم 45 = ${vdate(45)}</small></span>${own?'<button class="sec" style="margin:0" onclick="editStart()">✏️ تعديل</button>':''}</div></div>`;
+ return own?`<div class="card"><h2>📅 بداية الدورة</h2><p class="mu">اكتب تاريخ اليوم صفر (يوم دخول الكتاكيت) وهيتعمل جدول 45 يوم بالعمر والتاريخ لوحده.</p><div class="g"><label>تاريخ اليوم صفر<input id="cs" type="date" value="${today()}"></label></div><button class="pri" onclick="setStart($('#cs').value)">ابدأ الدورة 🐣</button></div>`:'<div class="card"><p class="mu">المالك لسه ما حددش تاريخ بداية الدورة.</p></div>'}
+function setStart(v){if(!v)return toast('اختار التاريخ');S.cfg=S.cfg||{};S.cfg.start=v;S.days.forEach(e=>{e.date=vdate(e.n)});save();render();toast('اتحدد ✓')}
+function editStart(){zf('تاريخ اليوم صفر',[['s','التاريخ','date',vdate(0)]],o=>{if(!o.s){toast('اختار التاريخ');return false}setStart(o.s)},'حفظ')}
+const emptyRow=n=>{const dt=vdate(n);return `<tr${dt==today()?' style="background:var(--ol)"':''}><td><b>${n}</b><small class="mu" style="display:block">${esc(dt.slice(5))}</small></td><td colspan="8" class="mu" style="text-align:center">—</td><td><button class="x" style="color:#0f766e" onclick="recDay(${n})">＋</button></td></tr>`};
+function vTable(){const d=days(),st=vstart(),SC=startCard(role=='owner');if(!d.length&&st==null)return SC+'<div class="card"><p class="mu">لسه مفيش تسجيلات. سجّل أول يوم من تبويب اليومية.</p></div>'+vWg();
  let dead=0,feed=0;const own=role=='owner';
  const R=d.map(e=>{dead+=e.dead;feed+=e.feed;e.alive=S.chicks-dead;e.cf=feed;return e});
+ const M={};R.forEach(e=>M[e.n]=e);
  const lw=[...R].reverse().find(e=>e.w),mort=S.chicks?dead/S.chicks*100:0,kp=(l,v,c)=>`<div class="kp"><span>${l}</span><b class="${c||''}">${v}</b></div>`;
- const K=`<div class="kps">${kp('اليوم',R[R.length-1].n)}${kp('الأحياء',f0(S.chicks-dead))}${kp('النافق',f0(dead)+' ('+mort.toFixed(1)+'%)',mort>5?'bad':'')}${kp('العلف (كجم)',f0(feed))}${lw&&W[lw.n]?kp('آخر وزن',f0(lw.w)+' جم',lw.w>=W[lw.n]?'':'bad'):''}</div>`;
+ const K=!R.length?'':`<div class="kps">${kp('اليوم',R[R.length-1].n)}${kp('الأحياء',f0(S.chicks-dead))}${kp('النافق',f0(dead)+' ('+mort.toFixed(1)+'%)',mort>5?'bad':'')}${kp('العلف (كجم)',f0(feed))}${lw&&W[lw.n]?kp('آخر وزن',f0(lw.w)+' جم',lw.w>=W[lw.n]?'':'bad'):''}</div>`;
  const sg=`<div class="seg s4">${[['days','📅 اليوميات'],['std','📊 الاستاندر'],['feed','🌾 العلف'],['wg','⚖️ الأوزان']].map(([k,l])=>`<button class="${TS==k?'on':''}" onclick="TS='${k}';render()">${l}</button>`).join('')}</div>`;
  let B='';
  if(TS=='days'){
-  const rows=[...R].reverse().map(e=>{const g=e.feed*1000/e.alive,sd=e.n>=1&&e.n<=45?C[e.n]-C[e.n-1]:0,off=sd&&e.feed&&Math.abs(g-sd)/sd>.15,tb=e.t&&(e.t<trange(e.n)[0]-1||e.t>trange(e.n)[1]+1);
-   return `<tr><td><b>${e.n}</b><small class="mu" style="display:block">${esc((e.date||'').slice(5))}</small></td><td>${e.feed?f0(e.feed):'—'}</td><td class="${off?'bad':''}">${e.feed?f0(g):'—'}</td><td class="${e.dead?'bad':''}">${e.dead||'—'}</td><td>${f0(e.alive)}</td><td>${e.w||'—'}</td><td class="${tb?'bad':''}">${e.t?e.t+'°':'—'}</td><td>${e.h?e.h+'%':'—'}</td><td class="vt">${esc(e.v||'—')}</td><td><button class="x" style="color:#2e8b57" onclick="shareDay(${e.n})">📲</button><button class="x" style="color:#0f766e" onclick="editDay(${e.n})">✏️</button>${own?`<button class="x" onclick="delDay(${e.n})">✕</button>`:''}</td></tr>`}).join('');
-  B=`<div class="card" style="padding:8px"><div class="sc"><table class="tb dt"><tr><th>يوم</th><th>علف كجم</th><th>جم/فرخة</th><th>نافق</th><th>متبقي</th><th>وزن جم</th><th>حرارة</th><th>رطوبة</th><th>تحصين</th><th></th></tr>${rows}</table></div></div><p class="mu">الأحمر في جم/فرخة = فرق أكتر من 15% عن الاستاندر، والأحمر في الحرارة = خارج المناسب. 📲 يبعت ملخص اليوم على واتساب.</p>`}
+  const rows=Array.from({length:Math.max(46,R.length?R[R.length-1].n+1:0)},(_,n)=>M[n]||n).map(e=>{if(typeof e=='number')return emptyRow(e);const g=e.feed*1000/e.alive,sd=e.n>=1&&e.n<=45?C[e.n]-C[e.n-1]:0,off=sd&&e.feed&&Math.abs(g-sd)/sd>.15,tb=e.t&&(e.t<trange(e.n)[0]-1||e.t>trange(e.n)[1]+1);
+   const dt=vdate(e.n)||e.date||'';return `<tr${dt==today()?' style="background:var(--ol)"':''}><td><b>${e.n}</b><small class="mu" style="display:block">${esc(dt.slice(5))}</small></td><td>${e.feed?f0(e.feed):'—'}</td><td class="${off?'bad':''}">${e.feed?f0(g):'—'}</td><td class="${e.dead?'bad':''}">${e.dead||'—'}</td><td>${f0(e.alive)}</td><td>${e.w||'—'}</td><td class="${tb?'bad':''}">${e.t?e.t+'°':'—'}</td><td>${e.h?e.h+'%':'—'}</td><td class="vt">${esc(e.v||'—')}</td><td><button class="x" style="color:#2e8b57" onclick="shareDay(${e.n})">📲</button><button class="x" style="color:#0f766e" onclick="editDay(${e.n})">✏️</button>${own?`<button class="x" onclick="delDay(${e.n})">✕</button>`:''}</td></tr>`}).join('');
+  B=`<div class="card" style="padding:8px"><div class="sc"><table class="tb dt"><tr><th>يوم</th><th>علف كجم</th><th>جم/فرخة</th><th>نافق</th><th>متبقي</th><th>وزن جم</th><th>حرارة</th><th>رطوبة</th><th>تحصين</th><th></th></tr>${rows}</table></div></div><p class="mu">الأحمر في جم/فرخة = فرق أكتر من 15% عن الاستاندر، والأحمر في الحرارة = خارج المناسب. 📲 يبعت ملخص اليوم على واتساب. ＋ تسجّل بيها أي يوم لسه فاضي.</p>`}
  else if(TS=='std'){const cmp=d.filter(e=>e.w&&W[e.n]).map(e=>{const df=e.w-W[e.n],pc=df/W[e.n]*100,fb=e.cf*1000/e.alive,fa=fb/e.w,fs_=C[e.n]/W[e.n];
    return `<tr><td>${e.n}</td><td>${e.w}</td><td>${W[e.n]}</td><td class="${df>=0?'ok':'bad'}">${df>0?'+':''}${f0(df)} <small>(${pc.toFixed(1)}%)</small></td><td class="${fa<=fs_?'ok':'bad'}">${fa.toFixed(2)} <small class="mu">/ ${fs_.toFixed(2)}</small></td></tr>`}).join('');
   B=`<div class="card"><h2>المقارنة بجدول الاستاندر</h2>${cmp?`<div class="sc"><table class="tb"><tr><th>يوم</th><th>وزنك</th><th>استاندر</th><th>الفرق</th><th>FCR / استاندر</th></tr>${cmp}</table></div><p class="mu">FCR تقريبي من العلف المسجل وعدد الفراخ الحية.</p>`:'<p class="mu">سجل وزن في أي يوم عشان تظهر المقارنة.</p>'}</div><div class="card"><h2>الوزن مقابل الاستاندر</h2>${chart(d)}</div>${tchart(d)}`}
  else if(TS=='feed')B=feedBoxes(d,S.chicks-dead);
  else B=vWg();
- return K+sg+B}
+ return SC+K+sg+B}
 
 /* ---------- سجل الوزنات ---------- */
 let WD={date:'',mode:'g',rows:[{c:'',w:''},{c:'',w:''}],edit:null},WOPEN=null;
@@ -425,7 +435,7 @@ const TR=[[3,32,35],[7,30,33],[14,27,30],[21,24,27],[28,21,25],[99,18,24]];
 function trange(n){const r=TR.find(x=>n<=x[0]);return [r[1],r[2]]}
 function vplan(){return S.vp||VAC.map(v=>({d:v[0],n:v[1]}))}
 function doneOf(p){if(p.done)return p.done;const e=days().find(x=>x.v&&x.v.includes(p.n));return e?e.date:''}
-function vstart(){const d=days();return d.length?Date.parse(d[0].date)-d[0].n*864e5:null}
+function vstart(){const c=S.cfg&&S.cfg.start;if(c)return Date.parse(c);const d=days();return d.length?Date.parse(d[0].date)-d[0].n*864e5:null}
 function vdate(n){const st=vstart();return st==null?'':new Date(st+n*864e5).toISOString().slice(0,10)}
 function vDone(i){const pl=vplan();pl[i].done=today();S.vp=pl;save();render()}
 function vDel(i){const pl=vplan();pl.splice(i,1);S.vp=pl;save();render()}
