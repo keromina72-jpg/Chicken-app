@@ -267,7 +267,7 @@ function render(){
 }
 
 /* ---------- التنبيهات ---------- */
-function feedLeft(){if(!S.feedBuy.length)return null;const left=sum(S.feedBuy,x=>x.k)-eatTotal(),r=days().slice(-3).filter(e=>e.feed),avg=r.length?sum(r,e=>e.feed)/r.length:0;return{left,days:avg?left/avg:99}}
+function feedLeft(){if(!S.feedBuy.length)return null;const left=sum(S.feedBuy,x=>x.k)-sum(S.days,e=>e.feed),r=days().slice(-3).filter(e=>e.feed),avg=r.length?sum(r,e=>e.feed)/r.length:0;return{left,days:avg?left/avg:99}}
 function alerts(){
  const d=days(),A=[],L=d[d.length-1],cur=L?L.n+1:0;
  A.push(['i',`يوم ${cur}: العلف المناسب (${cur<=10?'بادئ':cur<=24?'نامي':'ناهي'}) — إرشادي حسب شركة العلف`]);
@@ -362,9 +362,9 @@ function medDel(n){const d=S.days.find(x=>x.n==n);if(d){(d.meds||[]).forEach(a=>
 function fkv(){const k=Object.assign({b:.3,n:1.2,a:2.7},S.fk||{}),N=S.chicks||0;if(N>0)['b','n','a'].forEach(t=>{if(k['a'+t]>0)k[t]=+(k['a'+t]*1000/N).toFixed(3)});return k}
 function setFk(k,v){S.fk=Object.assign({},S.fk||{},{[k]:num(v)});save();render()}
 const FT={b:'بادي',n:'نامي',a:'ناهي'};
-function eatBy(){const k=fkv(),N=S.chicks||0,ex=[N*k.b,N*k.n,N*k.a],ac=[k.ab,k.an,k.aa].map(x=>x>0?x*1000:null),tA=sum(S.days,e=>e.feed||0);let rem=Math.max(0,tA-sum(ac,x=>x||0));const lu=ac.reduce((m,x,i)=>x==null?i:m,-1);return ac.map((x,i)=>{if(x!=null)return x;if(i==lu)return rem;const t=Math.min(rem,ex[i]);rem-=t;return t})}
+function eatBy(noAct){const k=fkv(),N=S.chicks||0,ex=[N*k.b,N*k.n,N*k.a],ac=[k.ab,k.an,k.aa].map(x=>!noAct&&x>0?x*1000:null),tA=sum(S.days,e=>e.feed||0);let rem=Math.max(0,tA-sum(ac,x=>x||0));const lu=ac.reduce((m,x,i)=>x==null?i:m,-1);return ac.map((x,i)=>{if(x!=null)return x;if(i==lu)return rem;const t=Math.min(rem,ex[i]);rem-=t;return t})}
 function eatTotal(){return sum(eatBy(),x=>x)}
-function feedStock(){const ea=eatBy(),rows=['b','n','a'].map((c,i)=>{const buy=sum(S.feedBuy.filter(x=>x.t==c),x=>x.k);return{c,l:FT[c],buy,eat:ea[i],left:buy-ea[i]}}),u=sum(S.feedBuy.filter(x=>!FT[x.t]),x=>x.k);return{rows,u}}
+function feedStock(){const ea=eatBy(true),rows=['b','n','a'].map((c,i)=>{const buy=sum(S.feedBuy.filter(x=>x.t==c),x=>x.k);return{c,l:FT[c],buy,eat:ea[i],left:buy-ea[i]}}),u=sum(S.feedBuy.filter(x=>!FT[x.t]),x=>x.k);return{rows,u}}
 function feedSplit(){const d=days(),Sv=surv(),rows=d.map(e=>{const p=Sv-soldTo(e.date,1);return(e.feed||0)/(p>0?p:Sv)});
  const cum=dt=>{let t=0;d.forEach((e,i)=>{if((e.date||'')<=dt)t+=rows[i]});return t};
  const sold=S.sales.filter(x=>x.c>0).slice().sort((a,b)=>(a.d||'')<(b.d||'')?-1:1).map(x=>{const pb=cum(x.d||'');return{x,n:x.c,pb,kg:pb*x.c}});
