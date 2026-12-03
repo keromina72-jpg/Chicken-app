@@ -161,7 +161,7 @@ const W=[44,62,81,102,125,151,181,213,249,288,330,376,425,477,533,592,655,720,78
 const C=[0,12,28,48,72,100,131,166,206,249,297,349,406,468,535,608,685,768,856,950,1050,1155,1266,1383,1505,1633,1767,1907,2051,2202,2357,2518,2684,2855,3031,3211,3396,3584,3777,3974,4175,4379,4586,4797,5010,5226];
 /* مواعيد التحصين إرشادية، اتبع برنامج الدكتور البيطري */
 const VAC=[[5,'هتشنر + IB'],[12,'جمبورو'],[18,'جمبورو (تقوية)'],[21,'لاسوتا (نيوكاسل)']];
-const SK=['days','meds','chicks','vp','fk','cfg','mp','feedBuy','wg'],PK=['exp','sales','pays','price','feedPrice','daily','cycles','wk','wl','ph','rest'];
+const SK=['days','meds','chicks','vp','fk','cfg','mp','feedBuy','wg'],PK=['exp','sales','pays','price','feedPrice','daily','cycles','yr','wk','wl','ph','rest'];
 
 const LK=['days','meds','exp','sales','pays','feedBuy','wl','wk','wg','mp','rest'];
 const SHR=['days','meds','feedBuy','wg','mp'],PRIV=['exp','sales','pays','wk','wl','rest'];
@@ -486,7 +486,7 @@ function waCust(ix){const nm=Object.keys(custs())[ix];if(nm==null)return;const c
  S.ph=S.ph||{};let ph=S.ph[nm];if(ph===undefined){ph=prompt('رقم واتساب التاجر (اختياري — سيبه فاضي لو عايز تختار من جهات الاتصال)')||'';if(ph){S.ph[nm]=ph;save()}}
  wa(L.join('\n'),phn(ph))}
 function shareRep(){const s=stats();if(!s.d.length)return toast('مفيش بيانات');
- const L=['🐔 ملخص الدورة الحالية',`الكتاكيت: ${f0(S.chicks)} — النافق: ${f0(s.dead)} (${s.mort.toFixed(1)}%)`,`عمر آخر يوم: ${s.age} — متوسط الوزن: ${s.avgW?f0(s.avgW)+' جم':'—'}`,`FCR: ${s.fcr?s.fcr.toFixed(2):'—'} — علف مستهلك: ${f0(s.feed)} كجم`,`المصاريف: ${f0(s.cost)}`+(S.chicks?` (${(s.cost/S.chicks).toFixed(2)} للفرخة)`:''),`المبيعات: ${f0(s.rev)}`];
+ const L=['🐔 ملخص الدورة الحالية',`الكتاكيت: ${f0(S.chicks)} — النافق: ${f0(s.dead)} (${s.mort.toFixed(1)}%)`,`عمر آخر يوم: ${s.age} — متوسط الوزن: ${s.avgW?f0(s.avgW)+' جم':'—'}`,`FCR: ${s.fcr?s.fcr.toFixed(2):'—'} — علف مستهلك: ${f0(s.feed)} كجم`,`المصاريف: ${f0(s.cost)}`+(S.chicks?` (${cpb().toFixed(2)} للفرخة الحية)`:''),`المبيعات: ${f0(s.rev)}`];
  if(s.sk)L.push(`الصافي: ${f0(s.net)}`);wa(L.join('\n'))}
 /* ---------- تصنيف المصاريف وحساب العاملين ---------- */
 const CAT={chicks:['🐥','كتكوت'],feed:['🌾','علف'],gas:['🔥','جاز'],elec:['💡','كهرباء'],sawdust:['🪵','نشارة'],labor:['👷','عمالة'],med:['💊','أدوية وتحصين'],other:['📦','أخرى']};
@@ -762,12 +762,35 @@ function vRep(){const s=stats();
  const row=(a,b,c)=>`<div class="li"><span>${a}</span><b class="${c||''}">${b}</b></div>`,N=S.chicks,sold=s.sk>0;
  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0">تقرير الدورة الحالية</h2><span class="noprint" style="white-space:nowrap"><button class="sec" style="margin:0" onclick="shareRep()">📲 واتساب</button> <button class="sec" style="margin:0" onclick="window.print()">🖨️ PDF</button></span></div>
 <div class="cols" style="margin-top:12px"><div><h3>الإنتاج</h3>${row('الكتاكيت',f0(N))}${row('النافق',f0(s.dead)+' ('+s.mort.toFixed(1)+'%)')}${row('عمر آخر يوم مسجل',s.age+' يوم')}${row('متوسط الوزن',s.avgW?f0(s.avgW)+' جم':'—')}${row('علف مستهلك',f0(s.feed)+' كجم')}${row('معامل التحويل FCR',s.fcr?s.fcr.toFixed(2):'—')}${row('كفاءة الإنتاج EPEF',s.epef?f0(s.epef):'—')}</div>
-<div><h3>الحسابات</h3>${row('إجمالي المصاريف',f0(s.cost))}${row('تكلفة الفرخة',N?(s.cost/N).toFixed(2):'—')}${row('تكلفة الكيلو',s.ckg?s.ckg.toFixed(2):'—')}${row('إجمالي المبيعات',f0(s.rev))}${row('متوسط سعر بيع الكيلو',sold?s.ap.toFixed(2):'—')}${sold?row('الصافي',f0(s.net),s.net>=0?'ok':'bad')+row('ربح الفرخة',N?(s.net/N).toFixed(2):'—')+row('ربح الكيلو',(s.net/s.sk).toFixed(2)):row('الصافي','لسه مفيش مبيعات')}</div></div>
+<div><h3>الحسابات</h3>${row('إجمالي المصاريف',f0(s.cost))}${row('تكلفة الفرخة (على الحية)',N?cpb().toFixed(2):'—')}${row('تكلفة الكيلو',s.ckg?s.ckg.toFixed(2):'—')}${row('إجمالي المبيعات',f0(s.rev))}${row('متوسط سعر بيع الكيلو',sold?s.ap.toFixed(2):'—')}${sold?row('الصافي',f0(s.net),s.net>=0?'ok':'bad')+row('ربح الفرخة (على الحية)',N?(s.net/surv()).toFixed(2):'—')+row('ربح الكيلو',(s.net/s.sk).toFixed(2)):row('الصافي','لسه مفيش مبيعات')}</div></div>
 <p class="mu">FCR = العلف المستهلك ÷ الكيلوات (الأساس: ${s.basis}). بيبقى أدق بعد بيع الدورة كلها. EPEF = (نسبة الحياة % × الوزن كجم) ÷ (العمر × FCR) × 100 — كل ما زاد أحسن.</p></div>`}
-function cyc(c){const kg=c.tk||0;return {fcr:kg>0?c.feed/kg:0,ckg:kg>0?c.ex/kg:0,pb:c.ch?c.net/c.ch:0,mort:c.ch?c.dead/c.ch*100:0}}
+function cyc(c){const kg=c.tk||0;return {fcr:kg>0?c.feed/kg:0,ckg:kg>0?c.ex/kg:0,pb:c.ch?c.net/((c.ch-c.dead)>0?c.ch-c.dead:c.ch):0,mort:c.ch?c.dead/c.ch*100:0}}
+function cycForm(c){return [['nm','اسم الدورة','text',c?c.nm:''],['f','بدأت امتى (اختياري)','date',c?c.from:''],['t','خلصت امتى (اختياري)','date',c?c.to:''],['ch','عدد الكتاكيت','number',c?c.ch:''],['dead','النافق (عدد)','number',c&&c.dead?c.dead:''],['feed','العلف المستهلك (كجم)','number',c&&c.feed?c.feed:''],['ex','إجمالي المصاريف','number',c&&c.ex?c.ex:''],['tk','كيلوات المبيعات (كجم)','number',c&&c.tk?c.tk:''],['tm','إجمالي المبيعات (جنيه)','number',c&&c.tm?c.tm:'']]}
+function cycFill(o,c){const ch=num(o.ch),dead=num(o.dead);if(!(ch>0)){toast('اكتب عدد الكتاكيت');return false}if(dead>ch){toast('النافق أكبر من عدد الكتاكيت');return false}
+ c.nm=o.nm.trim()||('دورة '+(S.cycles.length+(c.man&&S.cycles.includes(c)?0:1)));c.from=o.f||'';c.to=o.t||'';c.ch=ch;c.dead=dead;c.feed=num(o.feed);c.ex=num(o.ex);c.tk=num(o.tk);c.tm=num(o.tm);c.net=c.tm-c.ex;c.man=1;c.age=c.from&&c.to?Math.max(0,Math.round((Date.parse(c.to)-Date.parse(c.from))/864e5)):0;return true}
+function cycAdd(){zf('إضافة دورة سابقة (ملخص)',cycForm(),o=>{const c={};if(!cycFill(o,c))return false;backup();S.cycles.push(c);S.cycles.sort((a,b)=>(a.from||'')<(b.from||'')?-1:(a.from||'')>(b.from||'')?1:0);save();toast('اتضافت الدورة ✓');render()},'إضافة')}
+function cycEd(i){const c=S.cycles[i];if(!c||!c.man)return;zf('تعديل '+c.nm,cycForm(c),o=>{if(!cycFill(o,c))return false;S.cycles.sort((a,b)=>(a.from||'')<(b.from||'')?-1:(a.from||'')>(b.from||'')?1:0);save();render()})}
+function cycDel(i){const c=S.cycles[i];if(!c||!c.man)return;if(!confirm('تمسح دورة '+c.nm+'؟'))return;S.cycles.splice(i,1);save();render()}
+function yrSet(w,v){S.yr=S.yr||{};S.yr[w]=v;save();render()}
+function vYear(){const C=S.cycles;
+ if(!C.length)return '<div class="card"><h2>ملخص سنوي</h2><p class="mu">لسه مفيش دورات. أول ما يبقى عندك دورات مقفولة أو مضافة يدوي هتقدر تحسب ملخص أي فترة.</p></div>';
+ let ch=0;C.forEach(c=>{if(!c.id){c.id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);ch=1}});if(ch)save();
+ const y=S.yr||{};let a=C.findIndex(c=>c.id==y.a),b=C.findIndex(c=>c.id==y.b);if(a<0)a=0;if(b<0)b=C.length-1;if(a>b)[a,b]=[b,a];
+ const R=C.slice(a,b+1),opt=v=>C.map(c=>`<option value="${c.id}"${c.id==v?' selected':''}>${esc(c.nm)}${c.from?' ('+esc(c.from.slice(0,7))+')':''}</option>`).join('');
+ const ch0=sum(R,c=>c.ch),dead=sum(R,c=>c.dead||0),live=ch0-dead,feed=sum(R,c=>c.feed||0),ex=sum(R,c=>c.ex||0),tm=sum(R,c=>c.tm||0),tk=sum(R,c=>c.tk||0),net=tm-ex;
+ const K=R.filter(c=>c.tk>0),kk=sum(K,c=>c.tk),fcr=kk>0?sum(K,c=>c.feed||0)/kk:0,ckg=kk>0?sum(K,c=>c.ex||0)/kk:0,pkg=kk>0?sum(K,c=>c.net)/kk:0;
+ const ages=R.filter(c=>c.age>0),avgAge=ages.length?sum(ages,c=>c.age)/ages.length:0;
+ const fr=R.map(c=>c.from).filter(Boolean).sort(),to=R.map(c=>c.to).filter(Boolean).sort(),per=fr.length&&to.length?fr[0]+' ← '+to[to.length-1]:'—';
+ const best=[...R].sort((p,q)=>q.net-p.net),row=(l,v,c)=>`<div class="li"><span>${l}</span><b class="${c||''}">${v}</b></div>`;
+ return `<div class="card"><h2>ملخص سنوي</h2><p class="mu noprint">اختار أول دورة وآخر دورة في السنة بتاعتك، والحسابات هتتجمع على كل الدورات اللي بينهم.</p>
+<div class="noprint" style="display:flex;gap:8px"><label style="flex:1">من دورة<select onchange="yrSet('a',this.value)">${opt(C[a].id)}</select></label><label style="flex:1">إلى دورة<select onchange="yrSet('b',this.value)">${opt(C[b].id)}</select></label></div>
+<div class="cols" style="margin-top:12px"><div><h3>الإنتاج</h3>${row('عدد الدورات',R.length)}${row('الفترة',per)}${row('الكتاكيت',f0(ch0))}${row('النافق',f0(dead)+' ('+(ch0?dead/ch0*100:0).toFixed(1)+'%)')}${row('الفراخ الحية',f0(live))}${row('علف مستهلك',f0(feed)+' كجم')}${row('كيلوات المبيعات',f0(tk)+' كجم')}${row('FCR',fcr?fcr.toFixed(2):'—')}${row('متوسط عمر الدورة',avgAge?Math.round(avgAge)+' يوم':'—')}</div>
+<div><h3>الحسابات</h3>${row('إجمالي المصاريف',f0(ex))}${row('إجمالي المبيعات',f0(tm))}${row('صافي الربح',f0(net),net>=0?'ok':'bad')}${row('متوسط الربح للدورة',f0(net/R.length),net>=0?'ok':'bad')}${row('تكلفة الفرخة (على الحية)',live>0?(ex/live).toFixed(2):'—')}${row('ربح الفرخة (على الحية)',live>0?(net/live).toFixed(2):'—')}${row('تكلفة الكيلو',ckg?ckg.toFixed(2):'—')}${row('متوسط سعر بيع الكيلو',tk>0?(tm/tk).toFixed(2):'—')}${row('ربح الكيلو',kk>0?pkg.toFixed(2):'—')}</div></div>
+${R.length>1?`<div class="li"><span>🏆 أحسن دورة</span><b class="ok">${esc(best[0].nm)} — ${f0(best[0].net)}</b></div><div class="li"><span>📉 أضعف دورة</span><b class="${best[best.length-1].net>=0?'ok':'bad'}">${esc(best[best.length-1].nm)} — ${f0(best[best.length-1].net)}</b></div>`:''}
+<p class="mu">الدورات المحسوبة: ${R.map(c=>esc(c.nm)).join('، ')}.</p><button class="sec noprint" onclick="window.print()">🖨️ طباعة / حفظ PDF</button></div>`}
 function vCmp(){if(!S.cycles.length)return '<div class="card"><h2>مقارنة الدورات</h2><p class="mu">لسه مفيش دورات مقفولة.</p></div>';
- const L=S.cycles.map(c=>({c,k:cyc(c)})),ks=Object.keys(CAT),ch=(t,f,fm)=>`<div class="card"><h2>${t}</h2>${bars(L.map(o=>({l:o.c.nm,v:f(o)})),fm)}</div>`;
- return `<div class="card"><h2>مقارنة الدورات</h2><div class="sc"><table><tr><th>الدورة</th><th>من</th><th>إلى</th><th>كتاكيت</th><th>نافق%</th><th>FCR</th><th>تكلفة الكيلو</th><th>مصاريف</th><th>مبيعات</th><th>صافي</th><th>ربح/فرخة</th></tr>${L.map(o=>{const c=o.c,k=o.k;return `<tr><td>${esc(c.nm)}</td><td>${esc(c.from)}</td><td>${esc(c.to)}</td><td>${f0(c.ch)}</td><td>${k.mort.toFixed(1)}</td><td>${k.fcr?k.fcr.toFixed(2):'—'}</td><td>${k.ckg?k.ckg.toFixed(2):'—'}</td><td>${f0(c.ex)}</td><td>${f0(c.tm)}</td><td class="${c.net>=0?'ok':'bad'}">${f0(c.net)}</td><td>${k.pb.toFixed(2)}</td></tr>`}).join('')}</table></div></div>
+ const L=S.cycles.map((c,i)=>({c,k:cyc(c),i})),ks=Object.keys(CAT),ch=(t,f,fm)=>`<div class="card"><h2>${t}</h2>${bars(L.map(o=>({l:o.c.nm,v:f(o)})),fm)}</div>`;
+ return `<div class="card"><h2>مقارنة الدورات</h2><div class="sc"><table><tr><th>الدورة</th><th>من</th><th>إلى</th><th>كتاكيت</th><th>نافق%</th><th>FCR</th><th>تكلفة الكيلو</th><th>مصاريف</th><th>مبيعات</th><th>صافي</th><th>ربح/فرخة</th><th class="noprint"></th></tr>${L.map(o=>{const c=o.c,k=o.k;return `<tr><td>${esc(c.nm)}</td><td>${esc(c.from)}</td><td>${esc(c.to)}</td><td>${f0(c.ch)}</td><td>${k.mort.toFixed(1)}</td><td>${k.fcr?k.fcr.toFixed(2):'—'}</td><td>${k.ckg?k.ckg.toFixed(2):'—'}</td><td>${f0(c.ex)}</td><td>${f0(c.tm)}</td><td class="${c.net>=0?'ok':'bad'}">${f0(c.net)}</td><td>${k.pb.toFixed(2)}</td><td class="noprint" style="white-space:nowrap">${c.man?`<button class="x" style="color:#0f766e" onclick="cycEd(${o.i})">✏️</button><button class="x" onclick="cycDel(${o.i})">✕</button>`:''}</td></tr>`}).join('')}</table></div></div>
 <div class="cols">${ch('صافي الربح',o=>o.c.net,f0)}${ch('تكلفة الكيلو',o=>o.k.ckg,v=>v.toFixed(1))}${ch('معامل التحويل FCR',o=>o.k.fcr,v=>v.toFixed(2))}${ch('نسبة النافق %',o=>o.k.mort,v=>v.toFixed(1))}</div>
 ${L.some(o=>o.c.cb)?`<div class="card"><h2>تفنيد مصاريف الدورات</h2><div class="sc"><table><tr><th>الدورة</th>${ks.map(k=>`<th>${CAT[k][0]} ${CAT[k][1]}</th>`).join('')}</tr>${L.filter(o=>o.c.cb).map(o=>`<tr><td>${esc(o.c.nm)}</td>${ks.map(k=>`<td>${o.c.cb[k]?f0(o.c.cb[k]):'—'}</td>`).join('')}</tr>`).join('')}</table></div></div>`:''}
 <button class="sec noprint" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>`}
@@ -775,7 +798,8 @@ function vCycles(){
 return `${vRep()}${vBreak(1)}
 <div class="cols noprint"><div class="card"><h2>قفل الدورة</h2><p class="mu">بتحفظ ملخص الدورة وتنزل نسخة احتياطية تلقائي، وتبدأ دورة جديدة. الأدوية بتفضل في المخزن، وباقي العلف ورصيد العاملين بيتنقلوا للدورة الجديدة.</p><label>اسم الدورة<input id="cn" placeholder="دورة ${S.cycles.length+1}"></label><button class="pri" onclick="closeCycle()">قفل الدورة وبدء جديدة</button></div>
 <div class="card"><h2>نسخة احتياطية</h2><button class="sec" onclick="backup()">تحميل نسخة (JSON)</button> <button class="sec" onclick="csv()">تصدير الدورة الحالية (Excel)</button><h3>استرجاع نسخة</h3><input type="file" accept=".json" onchange="restore(this)"></div></div>
-${vCmp()}`}
+<div class="card noprint"><h2>دورة سابقة (إدخال يدوي)</h2><p class="mu">لو عندك دورات قديمة مش متسجلة في التطبيق، ضيفها بملخصها بس (الكتاكيت، النافق، العلف، المصاريف، المبيعات) وهتظهر في المقارنة.</p><button class="pri" onclick="cycAdd()">＋ إضافة دورة سابقة</button></div>
+${vCmp()}${vYear()}`}
 
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 let _ut;
