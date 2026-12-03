@@ -140,6 +140,12 @@ aside{border:0;box-shadow:-2px 0 18px rgba(9,77,68,.07)}
 .fab{position:fixed;left:16px;bottom:calc(98px + env(safe-area-inset-bottom,0px));background:linear-gradient(135deg,#12806f,var(--od));color:#fff;border:0;border-radius:99px;padding:14px 22px;font-weight:800;box-shadow:0 8px 24px rgba(9,77,68,.35);z-index:21}@media(min-width:821px){.fab{left:32px;bottom:32px}}
 .dd{padding:12px 14px;margin-bottom:10px}.dh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.dh b{font-size:16px;color:var(--od)}.dcs{display:flex;flex-wrap:wrap;gap:6px}.dc{background:var(--ol);color:var(--od);border-radius:99px;padding:4px 10px;font-size:13px;font-weight:600}.dc.bad{background:#fde8e4;color:var(--bad)}.vc{margin-top:8px;font-size:13px;color:var(--mu)}
 .dt td,.dt th{padding:11px 7px}.dt td{font-variant-numeric:tabular-nums}.dt tr:first-child th{position:sticky;top:0}.dt .vt{white-space:normal;min-width:90px;text-align:right;font-size:13px}.seg.s4{gap:6px}.seg.s4 button{font-size:13px;padding:11px 2px}.tb th{font-size:12px;padding:10px 6px}.tb td{padding:10px 6px;font-size:14px}.kp b{font-size:18px}
+#sbar{position:fixed;top:0;left:0;right:0;z-index:60;height:calc(34px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 12px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:#fff;background:#2e8b57;transition:background .2s}
+#sbar.pend{background:#d97706}#sbar.off,#sbar.bad{background:#c62828}
+#sbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sbar button{flex:none;background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:99px;padding:3px 12px;font:inherit;font-size:12px;cursor:pointer}
+body.hasbar{padding-top:calc(34px + env(safe-area-inset-top,0px))}
+body.hasbar aside{top:calc(34px + env(safe-area-inset-top,0px));height:calc(100vh - 34px - env(safe-area-inset-top,0px))}
 </style>
 </head>
 <body>
@@ -200,12 +206,32 @@ async function save(){
  const pk=(role=='owner'?[...SK,...PK]:SK).filter(k=>!LK.includes(k)&&jk(k)!==SYNC[k]);
  const w=(r,ks)=>{if(!ks.length)return;fs.setDoc(r,pick(ks),{merge:true}).catch(err);ks.forEach(k=>SYNC[k]=jk(k))};
  w(ref.sh,pk.filter(k=>SK.includes(k)));if(role=='owner')w(ref.pr,pk.filter(k=>PK.includes(k)));
+ if(ops.length||pk.length){PW++;net();const d=()=>{PW=Math.max(0,PW-1);net()};fs.waitForPendingWrites(db).then(d,d)}
  return true
 }
-function net(){let e=document.getElementById('netp');const p=Object.values(MT).some(m=>m.p),off=!navigator.onLine;if(!p&&!off){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='netp';e.style.cssText='position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#d97706;color:#fff;padding:6px 14px;border-radius:99px;font-weight:700;font-size:12px;z-index:50;white-space:nowrap';document.body.append(e)}e.textContent=off?'📴 أوفلاين – التسجيل شغال وهيترفع لما النت يرجع':'⏳ بيتحفظ على السيرفر…'}
+let PW=0,CK=null,_ck;
+function mkbar(){if(document.getElementById('sbar'))return;const b=document.createElement('div');b.id='sbar';b.innerHTML='<span></span><button onclick="chkConn()">🔄 افحص الاتصال</button>';document.body.prepend(b);document.body.classList.add('hasbar');net()}
+function net(){const bar=document.getElementById('sbar');if(!bar)return;const off=!navigator.onLine||OFFLINE,p=PW>0||Object.values(MT).some(m=>m.p);let c,t;
+ if(CK){c=CK.c;t=CK.t}else if(off){c='off';t='📴 مفيش نت — اللي بتسجله هيترفع لما النت يرجع'}else if(p){c='pend';t='⏳ لسه بيتحفظ… متقفلش'}else{c='ok';t='✅ كله اتحفظ على السيرفر'}
+ bar.className=c;bar.firstChild.textContent=t}
+async function chkConn(){
+ if(CK&&CK.busy)return;clearTimeout(_ck);
+ const done=(c,t)=>{CK={c,t};net();_ck=setTimeout(()=>{CK=null;net()},9000)};
+ if(OFFLINE||!db||!navigator.onLine)return done('bad','❌ مش متصل — متقفلش الموقع');
+ CK={c:'pend',t:'🔄 بيفحص الاتصال…',busy:1};net();
+ const to=ms=>new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms));
+ try{
+  await Promise.race([fs.waitForPendingWrites(db),to(15000)]);
+  await Promise.race([fs.getDocFromServer(ref.sh),to(10000)]);
+  done('ok','✅ تمام متصل — كل البيانات اتحفظت، اقفل براحتك')
+ }catch(e){
+  done('bad',e.message=='timeout'?'⚠️ النت ضعيف — لسه فيه بيانات متترفعتش، متقفلش':'❌ مش متصل بالسيرفر — متقفلش')
+ }
+}
 addEventListener('online',net);addEventListener('offline',net);
 const soft=()=>{const a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))return;render()};
 function listen(){
+ mkbar();
  const plain=d=>{for(const k of Object.keys(d)){if(LK.includes(k)||k=='_mig')continue;if(SYNC[k]!==undefined&&jk(k)!==SYNC[k])continue;S[k]=d[k];SYNC[k]=jk(k)}try{localStorage.setItem('farm',JSON.stringify(S))}catch(e){}};
  const mig=async(par,k,arr,nf)=>{try{ids(arr,k,1);for(let i=0;i<arr.length;i+=400){const b=fs.writeBatch(db);arr.slice(i,i+400).forEach(o=>b.set(fs.doc(fs.collection(par,k),o._i),JSON.parse(JSON.stringify(o))));await b.commit()}if(!nf)await fs.setDoc(par,{_mig:{[k]:true}},{merge:true})}catch(e){console.error(e)}};
  const chk=(par,d,ks)=>ks.forEach(k=>{if(Array.isArray(d[k])&&!(d._mig&&d._mig[k])){if(d[k].length)mig(par,k,d[k]);else fs.setDoc(par,{_mig:{[k]:true}},{merge:true})}});
@@ -230,7 +256,7 @@ async function boot(){
   listen();render();
  });
 }
-function offlineLocal(){let r=null,has=false;try{r=localStorage.getItem('farmRole');has=!!localStorage.getItem('farm')}catch(e){}if(!r||!has)return offline();OFFLINE=true;role=r;addEventListener('online',()=>location.reload());document.body.insertAdjacentHTML('beforeend','<div id="offb" style="position:fixed;top:0;left:0;right:0;z-index:99;background:#b45309;color:#fff;text-align:center;font-weight:700;padding:6px;font-size:13px">📴 أوفلاين — غير متزامن. دي آخر نسخة محفوظة على الجهاز (اطّلاع بس)</div>');render()}
+function offlineLocal(){let r=null,has=false;try{r=localStorage.getItem('farmRole');has=!!localStorage.getItem('farm')}catch(e){}if(!r||!has)return offline();OFFLINE=true;mkbar();role=r;addEventListener('online',()=>location.reload());document.body.insertAdjacentHTML('beforeend','<div id="offb" style="position:fixed;top:calc(34px + env(safe-area-inset-top,0px));left:0;right:0;z-index:99;background:#b45309;color:#fff;text-align:center;font-weight:700;padding:6px;font-size:13px">📴 أوفلاين — غير متزامن. دي آخر نسخة محفوظة على الجهاز (اطّلاع بس)</div>');render()}
 function offline(){document.body.classList.add('lo');$('#view').innerHTML=`<div class="card" style="max-width:380px;margin:40px auto"><h2>📡 مفيش اتصال</h2><p class="mu">الموقع محتاج نت عشان يفتح بياناتك ويحفظ. اتأكد من الاتصال وجرّب تاني.</p><button class="pri" onclick="location.reload()">إعادة المحاولة</button></div>`}
 function login(msg){
  document.body.classList.add('lo');
