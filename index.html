@@ -579,16 +579,24 @@ function hUndo(rid){const r=(S.wh||[]).find(x=>x.id==rid);if(!r)return;const w=S
  if(!confirm('ترجّع حساب '+r.n+(r.cy?' دورة '+r.cy:'')+'؟ هيرجع في العاملين بنفس الفترة.'))return;
  S.wl.forEach(x=>{if(x.sx==r.id)delete x.sx});w.s=r.f;w.to=r.t==today()?'':r.t;S.wh=S.wh.filter(x=>x.id!=rid);save();WS='act';render();toast('رجع للعاملين ✓')}
 function hShare(rid){const r=(S.wh||[]).find(x=>x.id==rid);if(!r)return;const c=r.fin||{},w=S.wk.find(x=>x.id==r.w);
- const tx=['👷 كشف حساب: '+r.n+(r.cy?' — دورة '+r.cy:''),'من '+r.f+' لحد '+r.t,'أيام الشغل: '+c.worked+(c.lv?' (إجازة '+c.lv+' يوم)':''),'المرتب الشهري: '+f0(r.sal),'الاستحقاق: '+f0(c.earned),...(c.bn?['مكافآت ('+c.bn+'): '+f0(c.bt)]:[]),'','إجمالي المسحوب: '+f0(c.adv),'مرتبات قبضها: '+f0(c.paid),(c.net>=0?'المتبقي له: ':'عليه للمزرعة: ')+f0(Math.abs(c.net))].join('\n');wa(tx,wph(w&&w.ph))}
+ const tx=['👷 كشف حساب: '+r.n+(r.cy?' — دورة '+r.cy:''),'من '+r.f+' لحد '+r.t,'أيام الشغل: '+c.worked+(c.lv?' (إجازة '+c.lv+' يوم)':''),...wlv(S.wl.filter(x=>x.sx==r.id),r.f,r.t).out,'المرتب الشهري: '+f0(r.sal),'الاستحقاق: '+f0(c.earned),...(c.bn?['مكافآت ('+c.bn+'): '+f0(c.bt)]:[]),'','إجمالي المسحوب: '+f0(c.adv),'مرتبات قبضها: '+f0(c.paid),(c.net>=0?'المتبقي له: ':'عليه للمزرعة: ')+f0(Math.abs(c.net))].join('\n');wa(tx,wph(w&&w.ph))}
 function hcard(r){const c=r.fin||{},ic={adv:'💸',paid:'💸',pay:'💵',off:'🏖️',due:'🧮',carry:'↪️',bonus:'🎁'},L=S.wl.filter(x=>x.sx==r.id).sort((a,b)=>String(b.d||'').localeCompare(String(a.d||'')));
  const row=(i,tt,sb,v,cl)=>`<div class="li"><span>${i} ${tt}${sb?` <small class="mu">${sb}</small>`:''}</span><b class="${cl||''}">${v}</b></div>`;
  const lg=L.slice(0,30).map(x=>{const lab=x.t=='off'?'إجازة'+(x.fr&&x.to?` ${x.fr} → ${x.to}`:x.fr?(x.ret?` ${x.fr} → ${x.ret}`:` من ${x.fr}`):` ${x.dy||0} يوم`):x.t=='pay'?'قبض مرتب':x.t=='due'?'أجر مستحق':x.t=='bonus'?'مكافأة':x.t=='carry'?'رصيد مرحّل':(x.k||'مسحوب');return `<div class="li"><span>${ic[x.t]||'•'} ${esc(lab)} <small class="mu">${esc(x.d||'')}${x.n?' — '+esc(x.n):''}</small></span><span>${x.a?f0(x.a):''}</span></div>`}).join('');
  return `<div class="card"><h2>👷 حساب ${esc(r.n)}${r.cy?' دورة '+esc(r.cy):''}</h2>${row('📅','من '+esc(r.f)+' لحد '+esc(r.t),(c.tot||0)+' يوم'+(c.lv?' · إجازة '+c.lv+' يوم':''),(c.worked||0)+' يوم')}${row('💰','مرتبه الشهري','',f0(r.sal))}${row('🧮','استحقاقه','',f0(c.earned))}${row('💸','مسحوبات','',f0(c.adv),'bad')}${row('💵','مرتبات قبضها','',f0(c.paid))}${c.bn?row('🎁','مكافآت','اديته '+c.bn+' مكافأة',f0(c.bt),'ok'):''}${row('🧾',c.net>=0?'المتبقي له':'عليه للمزرعة','',f0(Math.abs(c.net)),c.net>=0?'ok':'bad')}${r.nt?`<p class="mu">${esc(r.nt)}</p>`:''}<div class="wbs" style="grid-template-columns:1fr 1fr"><button class="sec" onclick="hShare('${r.id}')">📲 كشف</button><button class="sec" onclick="hUndo('${r.id}')">↩️ إرجاع</button></div>${lg?`<details style="margin-top:8px"><summary>السجل (${L.length})</summary>${lg}</details>`:''}</div>`}
+function dyTx(d){return d==1?'يوم':d==2?'يومين':d<=10?d+' أيام':d+' يوم'}
+function wlv(L,A,B){const out=[];let tot=0;
+ L.filter(x=>x.t=='off').sort((a,b)=>String(a.fr||a.d||'').localeCompare(String(b.fr||b.d||''))).forEach(x=>{
+  if(x.fr){const open=!x.to&&!x.ret;let p=x.fr,q=x.to?x.to:(x.ret?addd(x.ret,-1):(B||today()));
+   if(A&&p<A)p=A;if(B&&q>B)q=B;if(q<p)return;
+   const d=dn(q)-dn(p)+1;tot+=d;out.push('🏖️ إجازة من '+p+' لحد '+q+' ('+dyTx(d)+')'+(open?' — لسه في الإجازة':''))}
+  else if(x.dy){tot+=x.dy;out.push('🏖️ إجازة '+dyTx(x.dy))}});
+ return{out,tot}}
 const wph=p=>{p=String(p||'').replace(/\D/g,'');return p.startsWith('0')?'20'+p.slice(1):p};
 function wShare(id){const w=S.wk.find(x=>x.id==id);if(!w)return;const c=w.st=='صفي'&&w.fin?w.fin:wkcalc(w);
- const tx=['👷 كشف حساب: '+w.n,'من '+(w.s||'—')+' لحد '+(w.e||w.to||today()),'أيام الشغل: '+c.worked+(c.lv?' (إجازة '+c.lv+' يوم)':''),'المرتب الشهري: '+f0(wsal(w)),'الاستحقاق: '+f0(c.earned),...((bl=>bl.length?['مكافآت ('+bl.length+'): '+f0(sum(bl,x=>x.a||0))]:[])(wlogs(w).filter(x=>x.t=='bonus'))),'','إجمالي المسحوب: '+f0(c.adv),'مرتبات قبضها: '+f0(c.paid),(c.net>=0?'المتبقي له: ':'عليه للمزرعة: ')+f0(Math.abs(c.net))].join('\n');wa(tx,wph(w.ph))}
+ const tx=['👷 كشف حساب: '+w.n,'من '+(w.s||'—')+' لحد '+(w.e||w.to||today()),'أيام الشغل: '+c.worked+(c.lv?' (إجازة '+c.lv+' يوم)':''),...wlv(wlogs(w).filter(x=>!x.sx),w.s,wend(w)).out,'المرتب الشهري: '+f0(wsal(w)),'الاستحقاق: '+f0(c.earned),...((bl=>bl.length?['مكافآت ('+bl.length+'): '+f0(sum(bl,x=>x.a||0))]:[])(wlogs(w).filter(x=>x.t=='bonus'))),'','إجمالي المسحوب: '+f0(c.adv),'مرتبات قبضها: '+f0(c.paid),(c.net>=0?'المتبقي له: ':'عليه للمزرعة: ')+f0(Math.abs(c.net))].join('\n');wa(tx,wph(w.ph))}
 function wShareAll(){const A=S.wk.filter(w=>w.st!='صفي'&&w.s);if(!A.length)return toast('مفيش عمال');
- const L=['👷 كشف العمال — '+today(),''];A.forEach(w=>{const c=wkcalc(w);L.push('• '+w.n+': مسحوب '+f0(c.adv)+' — '+(c.net>=0?'المتبقي له ':'عليه ')+f0(Math.abs(c.net)))});
+ const L=['👷 كشف العمال — '+today(),''];A.forEach(w=>{const c=wkcalc(w);L.push('• '+w.n+': مسحوب '+f0(c.adv)+' — '+(c.net>=0?'المتبقي له ':'عليه ')+f0(Math.abs(c.net)));wlv(wlogs(w).filter(x=>!x.sx),w.s,wend(w)).out.forEach(t=>L.push('   '+t))});
  L.push('','إجمالي المسحوب: '+f0(sum(A,w=>wkcalc(w).adv)));wa(L.join('\n'))}
 function delWl(id){S.wl=S.wl.filter(x=>x._i!=id);save();render()}
 function delWorker(id){if(!confirm('تحذف العامل وكل سجله؟'))return;S.wk=S.wk.filter(w=>w.id!=id);S.wl=S.wl.filter(x=>x.w!=id);S.wh=(S.wh||[]).filter(r=>r.w!=id);save();render()}
