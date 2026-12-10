@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="المزرعة">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--or:#0f766e;--od:#b9560a;--ol:#fff1e3;--bg:#fffaf5;--card:#fff;--tx:#2b2118;--mu:#8a7767;--bd:#f1dfcf;--ok:#2e8b57;--bad:#c62828;color-scheme:light}
@@ -150,6 +151,60 @@ body.hasbar{padding-top:calc(34px + env(safe-area-inset-top,0px))}
 @media(min-width:821px){body.hasbar aside{top:calc(34px + env(safe-area-inset-top,0px));height:calc(100vh - 34px - env(safe-area-inset-top,0px))}}
 .wbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
 .wbs button{margin:0;width:100%;padding:7px 2px;font-size:13px;border-radius:10px;white-space:nowrap}
+.aitb{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}.aitb button{flex:none;padding:9px 14px;border:1.5px solid var(--bd);border-radius:999px;background:var(--card);color:var(--tx);font-weight:700}.aitb button.on{background:var(--or);color:#fff;border-color:var(--or)}
+.aisrc{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--ol);color:var(--od)}
+.aid{border:1.5px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--card)}.aid summary{font-weight:800;cursor:pointer}.aid>div{margin-top:8px;line-height:1.8;font-size:14px}.aid.high{border-color:var(--bad)}.aid.mid{border-color:var(--ac)}
+.aim{max-width:90%;padding:10px 12px;border-radius:14px;margin-bottom:8px;background:var(--card);border:1.5px solid var(--bd);line-height:1.8}.aim.u{background:var(--or);color:#fff;margin-inline-start:auto}.aim small{display:block;color:var(--mu);margin-top:4px;font-size:11px}
+.aich{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.aich button{padding:7px 10px;border:1.5px solid var(--bd);border-radius:999px;background:var(--card);font-size:13px}.aiin{display:flex;gap:8px}.aiin input{flex:1}
+.na{font-size:12px;font-weight:600;color:var(--mu)}.kp small{display:block;font-size:11px;color:var(--mu);margin-top:2px}.kp{border-top:3px solid #e6cf8f}
+.cph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.cp{height:10px;border-radius:6px;background:#e3efe9;overflow:hidden;margin-bottom:6px}.cp i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#12806f,#d4a017)}
+.sh{margin:6px 2px 8px;font-size:15px;color:var(--od);font-weight:800}.kps{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+.pri,.sec{min-height:44px}.x{min-width:40px;min-height:40px}input[type=search]{width:100%}/* ===== الهوية البصرية الرسمية: لوحة إدارة مؤسسية. أوف-وايت وسلايت وكحلي وأخضر غابات. للعرض فقط ===== */
+:root{--or:#166534;--od:#14532d;--ol:#e9f0ec;--ac:#64748b;--bg:#f4f5f3;--card:#fff;--tx:#1e293b;--mu:#64748b;--bd:#dde2de;--ok:#15803d;--bad:#b91c1c;--warn:#b45309;--ink:#0f172a;--line:#eceff0}
+body,body{background:var(--bg)!important;color:var(--tx);font-family:'IBM Plex Sans Arabic',Cairo,system-ui,'Segoe UI',Tahoma,sans-serif;font-size:15px}
+.i{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.em-i{display:inline-flex;align-items:center}.em-i.ok{color:var(--ok)}.em-i.warn{color:var(--warn)}.em-i.bad{color:var(--bad)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;vertical-align:middle;background:#64748b}.dot.bad{background:var(--bad)}.dot.warn{background:var(--warn)}.dot.ok{background:var(--ok)}
+aside{background:#fff!important;border:0!important;border-left:1px solid var(--bd)!important;box-shadow:none!important}
+.brand{font-size:16px;font-weight:700;color:var(--ink);padding:6px 10px 14px;display:flex;align-items:center;gap:8px}.brand .i{color:var(--or);width:20px;height:20px}
+#nav button{border-radius:6px!important;font-size:13.5px;font-weight:500;color:#475569;padding:9px 10px;gap:9px}#nav button b{font-size:18px;display:inline-flex}#nav button b .i{width:18px;height:18px}
+#nav button.on{background:#eaf1ec!important;color:var(--od)!important;font-weight:600;box-shadow:inset -3px 0 0 var(--or)!important}
+#hd h1{font-size:17px;font-weight:700;color:var(--ink)}
+.pill{background:#eef1ef!important;color:#475569!important;border:1px solid var(--bd);border-radius:4px;font-weight:500;font-size:12px;padding:3px 9px}
+h2{font-size:14.5px!important;font-weight:700!important;color:var(--ink);margin:0 0 10px;letter-spacing:0}h2::before{display:none!important}h3{font-size:13.5px;color:#334155}
+.card{background:#fff!important;border:1px solid var(--bd)!important;border-radius:8px!important;box-shadow:0 1px 2px rgba(15,23,42,.04)!important;padding:14px;margin-bottom:12px}
+.hero{background:#15382b!important;border:0!important;border-radius:8px!important;box-shadow:none!important;padding:16px!important}.hero .big{font-size:30px!important;color:#fff!important;font-weight:700}.sm{opacity:.78}
+.pbar{height:6px;background:rgba(255,255,255,.18)}.pbar i{background:#8fc4a1!important}
+.tile{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:6px!important;padding:8px 4px!important}.tile b{color:#fff!important;font-size:16px!important}
+.kps{gap:8px!important}.kp{background:#fff;border:1px solid var(--bd);border-radius:8px;box-shadow:none!important;text-align:start;padding:10px 12px}.kp span{font-size:11.5px;color:var(--mu);font-weight:500}.kp b{font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}.kp b.bad{color:var(--bad)}.kp b.ok{color:var(--ok)}.kp small{color:var(--mu)}
+.sh{font-size:12.5px;color:#475569;font-weight:600;margin:4px 2px 8px}
+.qa{gap:8px!important}.qa button{border:1px solid var(--bd)!important;border-radius:8px!important;box-shadow:none!important;background:#fff;color:#334155!important;font-size:12.5px;font-weight:500;padding:10px 4px!important}.qa button:hover{background:#f3f6f4}.qa b{font-size:20px!important;color:var(--or);display:inline-flex}.qa b .i{width:20px;height:20px}
+input,select,textarea{border:1px solid #cbd5d1!important;border-radius:6px!important;background:#fff!important;padding:9px 10px!important}input:focus,select:focus,textarea:focus{outline:2px solid rgba(22,101,52,.22)!important;border-color:var(--or)!important}
+label{color:#475569;font-size:13px;font-weight:500}
+.pri{background:var(--or)!important;border-radius:6px!important;box-shadow:none!important;font-weight:600;padding:11px!important}.pri:hover{background:var(--od)!important}.pri:active{transform:none!important}
+.sec{background:#fff!important;border:1px solid #cbd5d1!important;color:#334155!important;border-radius:6px!important;font-weight:500}.sec:hover{background:#f3f6f4!important}
+.x{color:#94a3b8!important}.x:hover{color:var(--bad)!important}
+.seg button{border:1px solid #cbd5d1!important;border-radius:6px!important;color:#334155!important;font-weight:500!important;font-size:14px!important}.seg button.on{background:var(--or)!important;color:#fff!important;border-color:var(--or)!important}
+.fab{border-radius:8px!important;background:var(--or)!important;box-shadow:0 2px 8px rgba(15,23,42,.18)!important;padding:11px 16px!important;font-weight:600}
+.tk{border-radius:6px!important;background:#f8faf9!important;border:1px solid var(--line);border-inline-start:3px solid #cbd5d1!important;padding:9px 10px!important}.tk.p1{background:#fef6f5!important;border-inline-start-color:var(--bad)!important}.tk.p2{background:#fffaf0!important;border-inline-start-color:var(--warn)!important}.tk .ic{font-size:17px!important;color:#475569}.tk b{font-size:14px}
+.li{padding:7px 0;font-size:14px}
+#view table,#pnl table{font-size:12.5px;font-variant-numeric:tabular-nums}
+#view table th,#pnl table th{background:#f1f4f2;color:#475569;font-weight:600;font-size:12px;padding:7px 8px!important;border-bottom:1px solid var(--bd);text-align:start;white-space:nowrap}
+#view table td,#pnl table td{padding:6px 8px!important;border-bottom:1px solid var(--line);color:var(--tx)}
+#view table tr:nth-child(even) td{background:#fafbfa}#view table tr:hover td{background:#f3f6f4}
+.sc{border:1px solid var(--bd);border-radius:6px;background:#fff}
+#toast{background:var(--ink)!important;border-radius:6px!important;font-size:14px;box-shadow:0 4px 14px rgba(15,23,42,.25)}#toast .i{vertical-align:-.25em}
+#pnl.show{background:rgba(15,23,42,.45)!important}#pnl .pb{border-radius:8px!important;box-shadow:0 8px 28px rgba(15,23,42,.25)!important}
+#sbar{background:#1e293b!important}#sbar.ok{background:#166534!important}#sbar.pend{background:#b45309!important}#sbar.off,#sbar.bad{background:#b91c1c!important}#sbar button{border-radius:4px!important}
+.cp{height:6px;border-radius:3px;background:#e5eae7}.cp i{background:var(--or)!important;border-radius:3px}
+.aitb button{border-radius:6px!important;font-weight:500;font-size:13px}.aitb button.on{background:var(--ink)!important;border-color:var(--ink)!important}
+.aid{border-radius:6px!important;border-width:1px!important;border-inline-start-width:3px!important}.aid.high,.aid.mid{border-color:var(--bd)!important}.aid.high{border-inline-start-color:var(--bad)!important}.aid.mid{border-inline-start-color:var(--warn)!important}.aid{padding:9px 11px!important}.aid .sec,.tk .sec{min-height:32px!important;padding:4px 14px!important;margin-top:6px;font-size:13px}.aid>div{margin-top:6px}
+.aim{border-radius:8px!important}.aim.u{background:var(--ink)!important;border-color:var(--ink)!important}.aisrc{border-radius:3px!important;background:#eef1ef!important;color:#475569!important;font-weight:600!important}
+.aich button{border-radius:6px!important;font-size:12.5px}
+svg [stroke="#0f766e"]{stroke:#166534}svg [fill="#0f766e"]{fill:#166534}svg [stroke="#b8a898"]{stroke:#94a3b8}svg [stroke="#f1dfcf"],svg [stroke="#d9c7b5"]{stroke:#e5e7eb}svg text[fill="#8a7767"],svg [fill="#8a7767"]{fill:#64748b}svg [stroke="#2e8b57"]{stroke:#15803d}svg [fill="#2e8b57"]{fill:#15803d}svg [fill="#1e6fb8"]{fill:#1e3a5f}svg [stroke="#1e6fb8"]{stroke:#1e3a5f}svg [stroke="#c62828"]{stroke:#b91c1c}svg [fill="#c62828"]{fill:#b91c1c}
+[style*="color:#0f766e"]{color:#166534!important}[style*="color:#8a7767"]{color:#64748b!important}
+@media(max-width:820px){aside{border:0!important;border-top:1px solid var(--bd)!important;border-radius:0!important;box-shadow:none!important}#nav button{font-size:11px;padding:6px 2px!important}#nav button b{font-size:20px}#nav button.on{box-shadow:inset 0 2px 0 var(--or)!important}.hero .big{font-size:26px!important}}
+@media print{.i{stroke:#000}}
 </style>
 </head>
 <body>
@@ -293,6 +348,203 @@ function login(msg){
 async function doLogin(){try{await AU.signInWithEmailAndPassword(auth,$('#le').value.trim(),$('#lp').value)}catch(e){toast('الإيميل أو الرقم السري غلط')}}
 function logout(){try{localStorage.removeItem('farmRole')}catch(e){}AU.signOut(auth)}
 
+/* ===== مساعد المزرعة: محرك تحليل محلي. قراءة فقط، لا يغيّر أي معادلة ولا أي بيانات في Firestore ===== */
+const AID={mp:.3,mc:3,fd:15,wd:5,hl:40,hh:75,cmp:7,wev:7,end:40,bag:50,on:{mort:1,feed:1,weight:1,clim:1,stock:1,vac:1,data:1}};
+const AIL={mp:'حد نافق اليوم %',mc:'أيام النافق المتتالية',fd:'انحراف العلف %',wd:'نزول الوزن عن الاستاندر %',hl:'أدنى رطوبة %',hh:'أعلى رطوبة %',cmp:'أيام المقارنة',wev:'كل كام يوم وزنة',end:'يوم نهاية الدورة',bag:'وزن الشكارة كجم'};
+const AIO={mort:'النافق',feed:'العلف',weight:'الوزن',clim:'الحرارة والرطوبة',stock:'المخزون',vac:'التحصينات',data:'نقص البيانات'};
+function aic(){const u=S.aiCfg||{};return Object.assign({},AID,u,{on:Object.assign({},AID.on,u.on||{})})}
+const av=a=>a.length?sum(a,x=>x)/a.length:null,r1=x=>(Math.round(x*10)/10).toString();
+const VET='السبب لا يمكن تشخيصه من الأرقام وحدها. لو الحالة مستمرة أو معها أعراض راجع الطبيب البيطري، واعرض عليه: النافق اليومي، العمر، الحرارة والرطوبة، استهلاك العلف، التحصينات والأدوية المسجلة.';
+
+function aiSnap(){
+ const d=days(),N=S.chicks||0,L=d[d.length-1]||null,cur=L?L.n+1:0;let cd=0;
+ const rows=d.map(e=>{const dead=e.dead||0;cd+=dead;const al=N-cd-soldTo(e.date||'',1),sd=(e.n>=2&&C[e.n])?C[e.n]-C[e.n-1]:null,g=(e.feed&&al>0)?e.feed*1000/al:null;
+  return{n:e.n,date:e.date||'',dead,al,rate:al+dead>0?dead/(al+dead):0,g,sd,fr:(g&&sd)?g/sd:null,w:e.w||null,t:e.t||null,h:e.h||null,e}});
+ const ws=rows.filter(r=>r.w&&W[r.n]);
+ return{d,N,L,cur,rows,cd,alive:rows.length?rows[rows.length-1].al:N,ws,mort:N?cd/N*100:null,lw:ws[ws.length-1]||null}}
+
+function aiFind(s,cfg){
+ cfg=cfg||aic();const F=[],on=cfg.on,rows=s.rows,L=s.L,cur=s.cur;
+ const add=(sev,k,t,what,data,why,act,urg,go)=>F.push({sev,k,t,what,data,why,act,urg,go});
+ if(!L||!s.N){if(on.data)add('mid','data','بيانات غير كافية لتقييم الدورة',s.N?'لا توجد يوميات مسجلة':'عدد الكتاكيت غير مسجل','—','بدون هذه البيانات لا يمكن حساب أي مؤشر','سجّل عدد الكتاكيت واليومية الأولى',false,"go('daily')");return F}
+ const R=rows[rows.length-1],pv=rows.slice(-8,-1),ap=pv.length>=3?av(pv.map(r=>r.dead)):null;
+ if(on.mort){
+  if(R.dead>0&&(R.rate>cfg.mp/100||(R.dead>=3&&ap!=null&&R.dead>2*ap))){const hi=R.rate>cfg.mp/100*2;
+   add(hi?'high':'mid','mort','ارتفاع النافق يوم '+R.n,`نافق اليوم ${R.dead} (${(R.rate*100).toFixed(2)}% من الحي)`,`نافق اليوم: ${R.dead}${ap!=null?' · متوسط آخر '+pv.length+' أيام: '+r1(ap):''} · التراكمي: ${r1(s.mort)}%`,'ارتفاع مفاجئ في النافق يستدعي المتابعة السريعة',VET,hi,"go('daily')")}
+  const k=cfg.mc;
+  if(rows.length>=k+3&&!F.some(f=>f.k=='mort')){const base=av(rows.slice(0,-k).slice(-7).map(r=>r.dead)),lk=rows.slice(-k);
+   if(base!=null&&lk.every(r=>r.dead>=2&&r.dead>base*1.2))add('low','mort',`نافق أعلى من المتوسط ${k} أيام متتالية`,`النافق في آخر ${k} أيام: ${lk.map(r=>r.dead).join('، ')}`,`متوسط الأيام السابقة: ${r1(base)}`,'كل يوم بمفرده قد يكون تحت حد التنبيه لكن التكرار نمط مهم',VET,false,"go('table')")}}
+ if(on.feed){
+  if(R.g&&R.sd){const dv=(R.g-R.sd)/R.sd;if(Math.abs(dv)>cfg.fd/100)add('mid','feed',`استهلاك العلف ${dv>0?'أعلى':'أقل'} من الاستاندر`,`${f0(R.g)} جم/فرخة مقابل ${R.sd} جم استاندر (${dv>0?'+':''}${(dv*100).toFixed(0)}%)`,`يوم ${R.n}: علف ${R.e.feed} كجم ÷ ${f0(R.al)} فرخة حية`,dv<0?'قلة الأكل قد ترتبط بالحرارة أو المياه أو جودة العلف أو الحالة الصحية، ولا يمكن الجزم من الأرقام':'الزيادة قد تعني هدرًا أو فاقد علف أو خطأ تسجيل','راجع الكمية المسجلة والمعالف والمياه. ولو معه نافق أو خمول راجع الطبيب البيطري',false,"go('daily')")}
+  const fr=rows.filter(r=>r.fr);
+  if(fr.length>=6){const l3=fr.slice(-3),pr=fr.slice(-10,-3);if(pr.length>=3){const a=av(l3.map(r=>r.fr)),b=av(pr.map(r=>r.fr));if(a<b*(1-cfg.fd/100))add('mid','feed','انخفاض مفاجئ في استهلاك العلف',`آخر 3 أيام أقل من الفترة السابقة بنحو ${((1-a/b)*100).toFixed(0)}% (مقارنة بنسبة الاستاندر)`,`آخر 3 أيام: ${(a*100).toFixed(0)}% من الاستاندر · الـ${pr.length} أيام قبلها: ${(b*100).toFixed(0)}%`,'هبوط الأكل المفاجئ من أوائل مؤشرات وجود مشكلة (حرارة، مياه، علف، صحة)','افحص المياه والحرارة وجودة العلف، وراجع الطبيب البيطري لو استمر',false,"go('table')")}}}
+ if(on.weight&&s.lw){const w=s.lw,dv=(w.w-W[w.n])/W[w.n];
+  if(dv<-cfg.wd/100)add(dv<-cfg.wd*2/100?'high':'mid','weight','الوزن أقل من الاستاندر',`وزنة يوم ${w.n}: ${f0(w.w)} جم مقابل ${W[w.n]} (${(dv*100).toFixed(0)}%)`,`آخر وزنة مسجلة يوم ${w.n}`,'تأخر الوزن يؤثر مباشرة على FCR وموعد البيع','راجع العلف والمياه والحرارة وأعد الوزن بعينة كافية',false,"openPn('weigh')");
+  const a=s.ws.slice(-3);
+  if(a.length==3&&a[2].n>a[1].n&&a[1].n>a[0].n){const q=(x,y)=>(y.w-x.w)/(W[y.n]-W[x.n]),s1=q(a[0],a[1]),s2=q(a[1],a[2]);
+   if(s2<s1*.85)add('low','weight','تباطؤ معدل النمو',`نمو آخر فترة ${(s2*100).toFixed(0)}% من نمو الاستاندر، مقابل ${(s1*100).toFixed(0)}% قبلها`,`وزنات أيام ${a.map(x=>x.n).join('، ')}`,'الوزن قد يكون في تحسن لكن سرعة الزيادة تقل','تابع الوزنة القادمة وراجع العلف والمياه والتهوية',false,"go('table')")}}
+ if(on.clim){
+  if(R.t){const[lo,hi]=trange(R.n);if(R.t<lo-1||R.t>hi+1)add(R.t<lo-3||R.t>hi+3?'high':'mid','clim',`الحرارة ${R.t>hi?'مرتفعة':'منخفضة'} ${R.t}°`,`المناسب ليوم ${R.n}: ${lo} إلى ${hi}° (إرشادي)`,`حرارة يوم ${R.n}: ${R.t}°`,'الحرارة خارج النطاق تضغط على الطيور وتؤثر على الأكل والنمو',R.t>hi?'زوّد التهوية والتبريد':'قلل التهوية وزوّد التدفئة',R.t<lo-3||R.t>hi+3,"qa('calc','vent')")}
+  if(R.h&&(R.h<cfg.hl||R.h>cfg.hh))add('mid','clim',`الرطوبة ${R.h}% خارج النطاق`,`النطاق المعتمد ${cfg.hl} إلى ${cfg.hh}%`,`رطوبة يوم ${R.n}: ${R.h}%`,'الرطوبة العالية تبلل الفرشة والمنخفضة ترفع الغبار','راجع التهوية والفرشة',false,"qa('calc','vent')");
+  const ph=pv.filter(r=>r.h);if(R.h&&ph.length>=3&&Math.abs(R.h-av(ph.map(r=>r.h)))>15)add('low','clim','تغير ملحوظ في الرطوبة',`رطوبة اليوم ${R.h}% مقابل متوسط ${r1(av(ph.map(r=>r.h)))}%`,`آخر ${ph.length} أيام`,'تغير مفاجئ قد يعني خللًا في التهوية أو قراءة غير دقيقة','أعد القياس وراجع التهوية',false,"go('table')")}
+ if(on.stock){
+  const fl=feedLeft();if(fl&&fl.days<3)add(fl.days<1.5?'high':'mid','stock','العلف قرب يخلص',`باقي ${f0(fl.left)} كجم (~${fl.days.toFixed(1)} يوم)`,'إجمالي المشتريات ناقص المستهلك المسجل، على متوسط آخر 3 أيام','نفاد العلف يوقف الأكل ويضر النمو','رتّب شراء علف الآن',fl.days<1.5,"go('stock')");
+  S.meds.filter(m=>m.left<=m.q0*.2).forEach(m=>add('mid','stock','دوا قليل: '+esc(m.name),`المتبقي ${m.left} من ${m.q0}`,'مخزن الأدوية','نقص الدواء قد يعطل برنامج العلاج أو الوقاية','راجع المخزن أو اشترِ بديلًا',false,"go('stock')"))}
+ if(on.vac)vplan().forEach(p=>{if(doneOf(p))return;const x=p.d-cur;
+  if(x<0)add('mid','vac',`تحصين ${esc(p.n)} فات ميعاده`,`الميعاد يوم ${p.d} واليوم ${cur}`,'برنامج التحصين (إرشادي) ولا يوجد تسجيل لتنفيذه','تأخير التحصين يضعف الوقاية','لو اتعمل سجّله، ولو لا كلّم الطبيب البيطري',false,"go('table')");
+  else if(x<=2)add(x==0?'mid':'low','vac',`تحصين ${esc(p.n)} ${x==0?'النهاردة':'بعد '+x+' يوم'}`,`الميعاد الإرشادي يوم ${p.d}`,'برنامج التحصين','الالتزام بالموعد يحسّن الوقاية','جهّز التحصين واتبع برنامج الطبيب البيطري',false,"go('table')")});
+ if(on.data){
+  if(L.date<today())add('mid','data','لم تسجل يومية اليوم',`آخر تسجيل يوم ${L.n} (${esc(L.date)})`,'سجل اليوميات','التحليل يعتمد على آخر يوم مسجل فقط','سجّل يومية اليوم',false,"go('daily')");
+  const lwr=[...rows].reverse().find(r=>r.w);
+  if(cur>=cfg.wev&&(!lwr||L.n-lwr.n>=cfg.wev))add('low','data',lwr?`آخر وزنة من ${L.n-lwr.n} يوم`:'لا توجد وزنات مسجلة',`الإعداد: وزنة كل ${cfg.wev} أيام`,'سجل الوزنات','بدون وزنات حديثة لا تُعرض توقعات دقيقة','سجّل وزنة',false,"openPn('weigh')");
+  if(rows.length>=3&&rows.slice(-3).every(r=>!r.g))add('low','data','لا يوجد علف مسجل في آخر 3 أيام','—','اليوميات','FCR واستهلاك العلف يحتاجان هذه القيم','سجّل كمية العلف اليومية',false,"go('daily')");
+  if(!S.feedBuy.length)add('low','data','لم تُسجَّل مشتريات علف','—','مخزن العلف','لا يمكن حساب المتبقي وموعد الشراء','سجّل مشتريات العلف',false,"go('stock')")}
+ const o={high:0,mid:1,low:2};return F.sort((a,b)=>o[a.sev]-o[b.sev])}
+
+function aiFc(s,cfg){
+ const o=[],L=s.L;if(!L)return o;
+ if(s.ws.length>=2){const a=s.ws[s.ws.length-2],b=s.ws[s.ws.length-1];
+  if(b.n>a.n){const r=(b.w-a.w)/(W[b.n]-W[a.n]),span=b.n-a.n,rec=L.n-b.n<=7;
+   [35,40,45].forEach(T=>{if(T<=b.n||!W[T])return;const gap=T-b.n,conf=(s.ws.length>=3&&span>=3&&gap<=7&&rec)?'مرتفعة':(span>=2&&gap<=14)?'متوسطة':'منخفضة';
+    o.push({t:`الوزن المتوقع يوم ${T}`,v:f0(b.w+r*(W[T]-W[b.n]))+' جم',use:`وزنتا يوم ${a.n} (${f0(a.w)} جم) ويوم ${b.n} (${f0(b.w)} جم)`,how:'نسبة نموك الفعلي إلى نمو الاستاندر بين الوزنتين × نمو الاستاندر المتبقي',conf})})}}
+ const E=cfg.end;
+ if(C[E]&&L.n<E&&s.alive>0){
+  o.push({t:'الأيام المتبقية حسب خطة الدورة',v:(E-L.n)+' يوم',use:`نهاية الدورة المعتمدة يوم ${E} (من الإعدادات)`,how:'يوم النهاية − آخر يوم مسجل',conf:'مرتفعة'});
+  const fr=s.rows.filter(r=>r.fr).slice(-5),ratio=fr.length>=3?av(fr.map(r=>r.fr)):null,need=s.alive*(C[E]-C[L.n])/1000*(ratio!=null?ratio:1),fl=feedLeft();
+  o.push({t:`العلف المتوقع حتى يوم ${E}`,v:f0(need)+' كجم',use:`${f0(s.alive)} فرخة حية · استاندر متبقي ${C[E]-C[L.n]} جم/فرخة`+(ratio!=null?` · أكلك الفعلي ${(ratio*100).toFixed(0)}% من الاستاندر (آخر ${fr.length} أيام)`:' · بدون تعديل لأن بيانات العلف غير كافية'),how:'الفراخ الحية × استاندر تراكمي متبقي × نسبة أكلك الفعلي. لا يشمل نافقًا مستقبليًا',conf:fr.length>=5?'متوسطة':'منخفضة'});
+  if(fl){const buy=Math.max(0,need-fl.left);o.push({t:'علف تحتاج تشتريه',v:buy>0?`${f0(buy)} كجم (~${Math.ceil(buy/cfg.bag)} شكارة ${cfg.bag} كجم)`:'لا تحتاج شراء حسب المسجل',use:`المتوقع ${f0(need)} كجم − المتبقي ${f0(fl.left)} كجم`,how:'المتوقع − المتبقي في المخزن',conf:fr.length>=5?'متوسطة':'منخفضة'})}}
+ return o}
+
+function aiSell(s){
+ const lw=[...s.rows].reverse().find(r=>r.w);
+ if(!lw||!S.price)return{miss:[!lw?'وزنة مسجلة':'',!S.price?'سعر البيع':''].filter(Boolean)};
+ const q=netBase(totExp()+restTotal()),N=q.N,t=q.t;if(!(N>0))return{miss:['فراخ متبقية للبيع']};
+ const rev=N*lw.w/1000*S.price;return{N,w:lw.w,n:lw.n,stale:s.L.n-lw.n,rev,cost:t,net:rev-t,be:t/(N*S.price)*1000}}
+
+function aiMiss(s){const m=[],own=role=='owner';
+ if(!s.N)m.push('عدد الكتاكيت');
+ if(!s.d.length)m.push('أي يومية مسجلة');else{
+  if(s.L.date<today())m.push('يومية اليوم');
+  if(!s.rows.some(r=>r.g))m.push('كمية العلف اليومي');
+  if(!s.ws.length)m.push('وزنة واحدة على الأقل');else if(s.ws.length<3)m.push('3 وزنات على الأقل لتوقع أدق');
+  if(!s.rows.slice(-3).some(r=>r.t))m.push('الحرارة في آخر 3 أيام');
+  if(!s.rows.slice(-3).some(r=>r.h))m.push('الرطوبة في آخر 3 أيام');
+  if(s.rows.length<7)m.push('7 أيام مسجلة لمقارنات الاتجاه')}
+ if(!S.feedBuy.length)m.push('مشتريات العلف (لحساب المخزون)');
+ if(own){if(!S.price)m.push('سعر البيع');if(!S.exp.length)m.push('المصروفات')}
+ return m}
+
+function aiCmp(s,cfg){
+ const k=cfg.cmp,r=s.rows;if(r.length<2*k)return{need:2*k};
+ const a=r.slice(-k),b=r.slice(-2*k,-k),L=[],ch=(x,y)=>y?((x-y)/y*100):null;
+ const dA=av(a.map(x=>x.dead)),dB=av(b.map(x=>x.dead));L.push(`النافق اليومي: ${r1(dA)} مقابل ${r1(dB)} (${dB?(ch(dA,dB)>0?'ارتفع ':'انخفض ')+Math.abs(ch(dA,dB)).toFixed(0)+'%':'الفترة السابقة بلا نافق'})`);
+ const fa=a.filter(x=>x.fr),fb=b.filter(x=>x.fr),mn=Math.ceil(k*.6);
+ if(fa.length>=mn&&fb.length>=mn){const x=av(fa.map(z=>z.fr))*100,y=av(fb.map(z=>z.fr))*100;L.push(`أكل الفرخة نسبة للاستاندر: ${x.toFixed(0)}% مقابل ${y.toFixed(0)}% (${x>=y?'ارتفع':'انخفض'} ${Math.abs(x-y).toFixed(0)} نقطة)`)}else L.push('العلف: بيانات غير كافية للمقارنة');
+ const sl=z=>z.filter(q=>q.w);const wa=sl(a),wb=sl(b);
+ if(wa.length>=2&&wb.length>=2){const g=z=>(z[z.length-1].w-z[0].w)/(z[z.length-1].n-z[0].n),x=g(wa),y=g(wb);L.push(`زيادة الوزن اليومية: ${f0(x)} جم/يوم مقابل ${f0(y)} (${x>=y?'أعلى':'أقل'}). ملحوظة: الزيادة اليومية تزيد طبيعيًا مع العمر`)}else L.push('الوزن: الوزنات في الفترتين لا تكفي للمقارنة');
+ return{L,k}}
+
+function aiPlan(s,cfg,F){
+ const T=[],L=s.L,cur=s.cur,add=(p,t,sub,go)=>T.push({p,t,sub,go});
+ if(!s.N||!L){add(1,'سجّل عدد الكتاكيت واليومية الأولى','بدونها لا تتولد مهام ولا مؤشرات',"go('daily')");return T}
+ const R=s.rows[s.rows.length-1],logged=L.date>=today();
+ if(!logged)add(1,`سجّل يومية يوم ${cur}`,'النافق والعلف والحرارة والرطوبة',"go('daily')");
+ if(!(logged&&R.t&&R.h))add(2,'قس الحرارة والرطوبة وسجّلهم',logged?'ناقصين في يومية اليوم':'ضمن اليومية',"go('daily')");
+ F.filter(f=>f.sev=='high'||(f.urg)).forEach(f=>add(1,'افتح التنبيه: '+f.t,f.what,"aiTab('alerts')"));
+ if(F.some(f=>f.k=='mort'&&f.sev!='high'))add(2,'تابع النافق اليوم','راجع تفاصيل التنبيه',"aiTab('alerts')");
+ if(F.some(f=>f.k=='feed'))add(2,'راجع استهلاك العلف','راجع تفاصيل التنبيه',"aiTab('alerts')");
+ else if(logged&&!R.g)add(2,'سجّل كمية العلف','ناقصة في يومية اليوم',"go('daily')");
+ vplan().forEach(p=>{if(doneOf(p))return;const x=p.d-cur;if(x<=2)add(x<=0?1:2,x<0?`تحصين ${esc(p.n)} متأخر`:x==0?`تحصين ${esc(p.n)} النهاردة`:`جهّز تحصين ${esc(p.n)} (بعد ${x} يوم)`,'برنامج إرشادي: اتبع الطبيب البيطري',"go('table')")});
+ const fl=feedLeft();if(fl&&fl.days<5)add(2,'راجع مخزون العلف',`باقي ${f0(fl.left)} كجم (~${fl.days.toFixed(1)} يوم)`,"go('stock')");
+ if(S.meds.some(m=>m.left<=m.q0*.2))add(3,'راجع الأدوية القليلة','',"go('stock')");
+ const lwr=[...s.rows].reverse().find(r=>r.w);
+ if(cur>=cfg.wev&&(!lwr||L.n-lwr.n>=cfg.wev))add(3,'سجّل وزنة',lwr?`آخر وزنة من ${L.n-lwr.n} يوم`:'لا توجد وزنات',"openPn('weigh')");
+ if(cur==11||cur==25)add(2,'غيّر العلف لـ'+(cur==11?'نامي':'ناهي'),'إرشادي حسب شركة العلف',"go('stock')");
+ if(cur==10||cur==24)add(3,'بكرة تغيير نوع العلف','جهّز الصنف الجديد',"go('stock')");
+ return T.sort((a,b)=>a.p-b.p)}
+
+/* ---------- المحادثة: قواعد على الأرقام المحسوبة فقط ---------- */
+const aiN=t=>t.replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).toLowerCase();
+const AIQ=['الفراخ عاملة إيه النهارده؟','هل النفوق طبيعي؟','هل استهلاك العلف مناسب؟','وزني مقارنة بالاستاندر عامل إيه؟','فاضل كام شكارة علف؟','إيه أهم حاجة أتابعها النهارده؟','قارن آخر أسبوع باللي قبله','إيه البيانات الناقصة عندي؟'];
+function aiAnswer(q,s,cfg){
+ const t=aiN(q),own=role=='owner',F=aiFind(s,cfg),m=aiMiss(s),R=s.rows[s.rows.length-1],L=s.L;
+ const need=()=>'مفيش بيانات كفاية أجاوب منها. الناقص: '+(m.length?m.join('، '):'—');
+ const has=/(بع[تن]|مبيع|كسبان|خسران|ربح|خساره)/.test(t)?'sell':/ناقص/.test(t)?'miss':/((^|\s)قارن|مقارنه.*(اسبوع|ايام|فتر))/.test(t)?'cmp':/(شكار|فاضل|اشتري|اشتر|مخزون|يخلص)/.test(t)?'stock':/(نفوق|نافق|موت|ميت)/.test(t)?'mort':/(توقع|هوصل|هيوصل)/.test(t)?'fc':/(وزن|استاندر|ستاندر)/.test(t)?'w':/(علف|اكل|استهلاك)/.test(t)?'feed':/(اهم|اتابع|ابدا|اعمل|خطه|مهام)/.test(t)?'prio':/(ماشيه|كويس|الدوره|عامله|حاله|النهارده|الفراخ|وضع)/.test(t)?'all':'';
+ if(!has)return 'مفهمتش السؤال. أقدر أجاوب عن: حالة الفراخ، النافق، العلف، الوزن، المخزون، التوقعات، أهم المهام، مقارنة الأسابيع، والبيانات الناقصة.';
+ if(has=='miss')return m.length?'البيانات الناقصة:<br>• '+m.join('<br>• '):'مفيش بيانات ناقصة حسب الفحص الحالي ✓';
+ if(has=='sell'){if(!own)return 'بيانات البيع والأرباح متاحة للمالك فقط.';const x=aiSell(s);if(x.miss)return 'مش قادر أحسب. الناقص: '+x.miss.join('، ');
+  return `لو بعت دلوقتي (تقدير، مش ضمان):<br>• الإيراد: ${f0(x.rev)} (${f0(x.N)} فرخة × ${f0(x.w)} جم × سعر البيع المسجل)<br>• التكلفة المتبقية: ${f0(x.cost)}<br>• <b>${x.net>=0?'ربح':'خسارة'} تقديري: ${f0(Math.abs(x.net))}</b><br>• وزن التعادل: ${f0(x.be)} جم${x.stale>2?`<br>⚠️ آخر وزنة قديمة (من ${x.stale} يوم)`:''}`}
+ if(!L||!s.N)return need();
+ if(has=='all'){const hi=F.filter(f=>f.sev=='high'),md=F.filter(f=>f.sev=='mid');
+  return `يوم ${s.cur}: الحي ${f0(s.alive)} فرخة · النافق التراكمي ${r1(s.mort)}%`+(s.lw?`<br>آخر وزنة يوم ${s.lw.n}: ${f0(s.lw.w)} جم (${((s.lw.w/W[s.lw.n]-1)*100).toFixed(0)}% عن الاستاندر)`:'<br>الوزن: بيانات غير كافية')+`<br>${hi.length} تنبيه عاجل · ${md.length} للمتابعة`+F.slice(0,3).map(f=>'<br>• '+f.t).join('')+(m.length?`<br><small>بيانات ناقصة: ${m.slice(0,3).join('، ')}</small>`:'')}
+ if(has=='mort'){const pv=s.rows.slice(-8,-1),ap=pv.length>=3?av(pv.map(r=>r.dead)):null,f=F.find(x=>x.k=='mort');
+  return `نافق يوم ${R.n}: ${R.dead} (${(R.rate*100).toFixed(2)}%) · التراكمي ${r1(s.mort)}%`+(ap!=null?`<br>متوسط آخر ${pv.length} أيام: ${r1(ap)}`:'<br>مفيش متوسط للمقارنة (محتاج 4 أيام على الأقل)')+(f?`<br>⚠️ ${f.t}: ${f.what}<br>${VET}`:`<br>في الحدود حسب إعداداتك (حد اليوم ${cfg.mp}%، إرشادي).`)}
+ if(has=='feed'){const f=F.find(x=>x.k=='feed');if(!R.g||!R.sd)return 'مفيش علف مسجل لآخر يوم أقارنه. سجّل كمية العلف.';const dv=(R.g-R.sd)/R.sd;
+  return `يوم ${R.n}: ${f0(R.g)} جم/فرخة مقابل ${R.sd} استاندر (${dv>0?'+':''}${(dv*100).toFixed(0)}%)`+(f?`<br>⚠️ ${f.t}. ${f.why}`:`<br>داخل نطاق ±${cfg.fd}% (إرشادي).`)}
+ if(has=='w'||has=='fc'){if(!s.lw)return 'مفيش وزنات مسجلة. سجّل وزنة وأحسبلك.';const dv=(s.lw.w/W[s.lw.n]-1)*100,fc=aiFc(s,cfg).filter(x=>/الوزن/.test(x.t));
+  return `آخر وزنة يوم ${s.lw.n}: ${f0(s.lw.w)} جم مقابل ${W[s.lw.n]} استاندر (${dv>0?'+':''}${dv.toFixed(0)}%)`+(fc.length?'<br>'+fc.map(x=>`• ${x.t}: ${x.v} (ثقة ${x.conf})`).join('<br>')+'<br><small>تقدير مش ضمان</small>':'<br>التوقع يحتاج وزنتين على الأقل.')}
+ if(has=='stock'){const fl=feedLeft(),fc=aiFc(s,cfg).find(x=>/تشتريه/.test(x.t));if(!fl)return 'مفيش مشتريات علف مسجلة. سجّلها وأحسبلك.';
+  if(fl.left<=0)return 'المستهلك المسجل وصل أو تجاوز مشتريات العلف المسجلة. راجع تسجيل المشتريات أو اشترِ علف الآن.';
+  return `باقي ${f0(fl.left)} كجم (~${f0(fl.left/cfg.bag)} شكارة ${cfg.bag} كجم) يكفي ~${fl.days.toFixed(1)} يوم على معدل آخر 3 أيام.`+(fl.days<99?`<br>الأفضل تشتري خلال ${Math.max(0,Math.floor(fl.days-2))} يوم (هامش يومين إرشادي).`:'')+(fc?`<br>المطلوب حتى يوم ${cfg.end}: ${fc.v}`:'')}
+ if(has=='cmp'){const c=aiCmp(s,cfg);return c.need?`المقارنة محتاجة ${c.need} يوم مسجلة على الأقل (عندك ${s.rows.length}).`:`آخر ${c.k} أيام مقابل ${c.k} قبلها:<br>• `+c.L.join('<br>• ')}
+ if(has=='prio'){const P=aiPlan(s,cfg,F).slice(0,3);return P.length?'أهم حاجة النهاردة:<br>'+P.map((p,i)=>`${i+1}. ${p.t}`).join('<br>'):'كل مهام النهاردة تمت ✓'}
+ return need()}
+
+/* ---------- الواجهة ---------- */
+let AIT='plan',AICH=[];
+const SEVL={high:['🔴','عاجل'],mid:['🟡','متابعة'],low:['🔵','للعلم']};
+function aiTab(t){AIT=t;if(tab!='ai')go('ai');else render()}
+function aiAsOf(s){return s.L?`آخر بيانات: يوم ${s.L.n} (${esc(s.L.date)}) · وقت التحليل ${new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}`:'لا توجد بيانات مسجلة'}
+function aiAlertH(f){const sv=SEVL[f.sev];return `<details class="aid ${f.sev}"><summary>${sv[0]} ${f.t}</summary><div><b>الأولوية:</b> ${sv[1]} · ${f.urg?'يحتاج تدخلًا فوريًا':'متابعة'}<br><b>ما حدث:</b> ${f.what}<br><b>البيانات المستخدمة:</b> ${f.data}<br><b>لماذا مهم:</b> ${f.why}<br><b>الإجراء المقترح:</b> ${f.act}<br>${f.go?`<button class="sec" onclick="${f.go}">فتح الشاشة المناسبة</button>`:''}</div></details>`}
+function aiChatH(s){return `<div class="card"><div id="aichat">${AICH.length?AICH.map(m=>m.u?`<div class="aim u">${esc(m.t)}</div>`:`<div class="aim"><span class="aisrc">${m.src}</span><br>${m.h}<small>${m.at}</small></div>`).join(''):'<p class="mu">اسأل عن أي حاجة في بيانات دورتك الحالية. الرد بيتحسب من أرقام التطبيق فقط.</p>'}</div><div class="aich">${AIQ.map((x,i)=>`<button onclick="askAI(AIQ[${i}])">${x}</button>`).join('')}</div><div class="aiin"><input id="aiq" type="text" placeholder="اكتب سؤالك" onkeydown="if(event.key=='Enter')askAI()"><button onclick="askAI()">إرسال</button></div></div>`}
+function askAI(q){q=(q||($('#aiq')||{}).value||'').trim();if(!q)return;const s=aiSnap();AICH.push({u:1,t:q});AICH.push({h:aiAnswer(q,s,aic()),src:'تحليل محلي (بدون إنترنت)',at:aiAsOf(s)});render();setTimeout(()=>{const e=$('#aichat');if(e&&e.lastElementChild)e.lastElementChild.scrollIntoView({block:'nearest'})},0)}
+function aiSetH(){const c=aic();return `<div class="card"><p class="mu">كل القيم الافتراضية إرشادية، وتتخزن على الجهاز ده فقط (مش بتتزامن مع Firestore) ومش بتغيّر أي معادلة في التطبيق. جدول الاستاندر المعتمد هو الجدول الحالي المدمج في التطبيق.</p>${Object.keys(AIL).map(k=>`<label class="mu">${AIL[k]}</label><input id="ais_${k}" type="text" data-n="1" inputmode="decimal" value="${c[k]}">`).join('')}<p style="margin-top:12px"><b>أنواع التنبيهات المفعّلة</b></p>${Object.keys(AIO).map(k=>`<label style="display:block;padding:6px 0"><input type="checkbox" id="aio_${k}" ${c.on[k]?'checked':''}> ${AIO[k]}</label>`).join('')}<button onclick="aiSave()">حفظ الإعدادات</button> <button class="sec" onclick="aiReset()">رجوع للافتراضي</button><p class="mu" style="margin-top:10px">الذكاء الاصطناعي الخارجي: غير مفعّل ولا يتم إرسال أي بيانات خارج جهازك.</p></div>`}
+function aiSave(){const spec={mp:[.05,5],mc:[2,7],fd:[5,50],wd:[1,30],hl:[20,60],hh:[60,95],cmp:[3,14],wev:[2,14],end:[30,60],bag:[10,100]},c={};
+ for(const k in spec){const v=parseFloat($('#ais_'+k).value);if(isNaN(v)||v<spec[k][0]||v>spec[k][1])return toast(`قيمة غير مناسبة: ${AIL[k]} (من ${spec[k][0]} إلى ${spec[k][1]})`,3500);c[k]=v}
+ c.on={};Object.keys(AIO).forEach(k=>c.on[k]=$('#aio_'+k).checked?1:0);S.aiCfg=c;try{localStorage.setItem('farm',JSON.stringify(S))}catch(e){}toast('اتحفظت على الجهاز ده فقط ✓',3000);render()}
+function aiReset(){if(!confirm('الرجوع للقيم الافتراضية؟'))return;delete S.aiCfg;try{localStorage.setItem('farm',JSON.stringify(S))}catch(e){}render()}
+function vAI(){
+ const s=aiSnap(),cfg=aic(),own=role=='owner',F=aiFind(s,cfg);
+ const tb=[['plan','خطة اليوم'],['alerts','التنبيهات ('+F.length+')'],['fc','التوقعات'],['chat','اسأل المساعد']].concat(own?[['set','الإعدادات']]:[]);
+ if(!tb.some(x=>x[0]==AIT))AIT='plan';let b='';
+ if(AIT=='plan'){const P=aiPlan(s,cfg,F);b=`<div class="card"><h3 style="margin:0 0 8px">خطة اليوم</h3>${P.length?P.map(p=>`<div class="aid ${p.p==1?'high':p.p==2?'mid':''}"><b>${p.t}</b><div class="mu">${p.sub||''}</div>${p.go?`<button class="sec" onclick="${p.go}">افتح</button>`:''}</div>`).join(''):'<p class="mu">كل مهام النهاردة تمت ✓</p>'}</div>`}
+ else if(AIT=='alerts')b=F.length?F.map(aiAlertH).join(''):'<div class="card"><p class="mu">مفيش تنبيهات حسب البيانات والإعدادات الحالية.</p></div>';
+ else if(AIT=='fc'){const fc=aiFc(s,cfg),sl=own?aiSell(s):null;b=`<div class="card"><p class="mu">كل توقع تقدير مبني على بياناتك المسجلة وليس ضمانًا.</p>${fc.length?fc.map(x=>`<div class="aid"><b>${x.t}: ${x.v}</b><div class="mu">البيانات: ${x.use}<br>الطريقة: ${x.how}<br>درجة الثقة: <b>${x.conf}</b></div></div>`).join(''):'<p>بيانات غير كافية للتوقع. أحتاج وزنتين وبيانات علف.</p>'}${own?(sl&&!sl.miss?`<div class="aid"><b>لو بعت بآخر وزنة: ${sl.net>=0?'ربح':'خسارة'} تقديري ${f0(Math.abs(sl.net))}</b><div class="mu">وزن التعادل ${f0(sl.be)} جم · الإيراد ${f0(sl.rev)} − التكلفة ${f0(sl.cost)}</div></div>`:'<p class="mu">الربح المتوقع: بيانات غير كافية'+(sl?' ('+sl.miss.join('، ')+')':'')+'</p>'):''}</div>`}
+ else if(AIT=='chat')b=aiChatH(s);else b=aiSetH();
+ return `<div class="aitb">${tb.map(x=>`<button class="${x[0]==AIT?'on':''}" onclick="aiTab('${x[0]}')">${x[1]}</button>`).join('')}</div><div class="mu" style="margin-bottom:8px"><span class="aisrc">تحليل محلي — بدون إنترنت</span> ${aiAsOf(s)}</div>${b}`}
+
+/* ===== تحسينات أمان وسهولة: تأكيد قبل الحذف، فحص ملف الاسترجاع، بحث في الجداول. لا تغيّر أي حساب ===== */
+(function(){
+ const M={delDay:'تمسح تسجيل اليوم ده؟',delExp:'تمسح المصروف ده؟',delFeed:'تمسح شراء العلف ده؟',delPay:'تمسح الدفعة دي؟',delSale:'تمسح البيعة دي؟',delStock:'تمسح الدوا ده من المخزن؟',delWl:'تمسح السجل ده؟',medDel:'تمسح أدوية اليوم ده؟',restDel:'تمسح المصروف المتوقع ده؟',mpDel:'تمسح الدوا ده من البرنامج؟',vDel:'تمسح التحصين ده من البرنامج؟',closeCycle:'تقفل الدورة وتبدأ دورة جديدة؟ هتتأرشف بياناتها وهتنزل نسخة احتياطية.'};
+ Object.keys(M).forEach(k=>{const f=window[k];if(typeof f!='function')return;window[k]=function(){if(!confirm(M[k]))return;return f.apply(this,arguments)}});
+ const r0=window.render;
+ window.render=function(){const x=r0.apply(this,arguments);try{aiFilt()}catch(e){}return x};
+})();
+function aiFilt(){document.querySelectorAll('#view .sc').forEach(sc=>{const t=sc.querySelector('table');if(!t||sc.dataset.f)return;const rs=[...t.querySelectorAll('tr')].slice(1);if(rs.length<9)return;sc.dataset.f=1;
+ const i=document.createElement('input');i.type='search';i.placeholder='بحث في الجدول';i.style.marginBottom='8px';i.className='noprint';
+ i.oninput=()=>{const q=aiN(i.value.trim());rs.forEach(r=>{r.style.display=!q||aiN(r.textContent).includes(q)?'':'none'})};sc.parentNode.insertBefore(i,sc)})}
+
+/* ===== أيقونات خطية موحدة (على طراز Lucide) تحل محل الإيموجي. عرض فقط ===== */
+const AIC_={home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',pencil:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>',chart:'<path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-8"/>',up:'<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',down:'<path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/>',box:'<path d="m7.5 4.3 9 5.2"/><path d="M21 8v8a2 2 0 0 1-1 1.7l-7 4a2 2 0 0 1-2 0l-7-4A2 2 0 0 1 3 16V8a2 2 0 0 1 1-1.7l7-4a2 2 0 0 1 2 0l7 4A2 2 0 0 1 21 8z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',flask:'<path d="M10 2v7.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V2"/><path d="M8.5 2h7M7 16h10"/>',pill:'<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/>',cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',receipt:'<path d="M4 2v20l3-2 3 2 3-2 3 2 3-2V2l-3 2-3-2-3 2-3-2z"/><path d="M8 8h8M8 12h8M8 16h5"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',sprout:'<path d="M7 20h10M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8zM14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',bird:'<path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3M14 17.75V21M7 18a6 6 0 0 0 3.84-10.61"/>',scale:'<path d="m16 16 3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1zM2 16l3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1zM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',drop:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',wind:'<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/>',print:'<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',wifioff:'<path d="M12 20h.01M8.5 16.4a5 5 0 0 1 7 0M2 8.8a15 15 0 0 1 4.2-2.6M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-2-1.7M22 8.8a15 15 0 0 0-8.5-3.7M2 2l20 20"/>',refresh:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>',folder:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',check:'<path d="M20 6 9 17l-5-5"/>',alert:'<path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3zM12 9v4M12 17h.01"/>',bot:'<path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>',bulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/>',plus:'<path d="M5 12h14M12 5v14"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',therm:'<path d="M14 4v10.5a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"/>',trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1.2 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1.2 1.2 1 .6 1.8 2 1.8 3.8M18 2H6v7a6 6 0 0 0 12 0z"/>',book:'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.7a1 1 0 0 0-.2-.6l-3-3.7A1 1 0 0 0 18 9h-4"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',db:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/>'};
+const AIE_={'🏠':'home','📝':'pencil','✏':'pencil','🧮':'calc','📐':'calc','📊':'chart','📈':'up','📉':'down','📦':'box','🧪':'flask','💊':'pill','💰':'cash','💵':'cash','💸':'cash','👷':'users','🧾':'receipt','📅':'cal','📆':'cal','🏖':'cal','🌾':'sprout','🐣':'bird','🐥':'bird','🐔':'bird','⚖':'scale','💧':'drop','🌬':'wind','🌀':'wind','🌪':'wind','🖨':'print','🗑':'trash','📴':'wifioff|bad','📡':'wifioff','🔄':'refresh','📂':'folder','🗂':'folder','✕':'x','❌':'x|bad','✓':'check','✅':'check|ok','⚠':'alert|warn','🤖':'bot','💡':'bulb','🔮':'bulb','➕':'plus','⏳':'clock','⏸':'clock','🔍':'search','☰':'menu','🎯':'target','🎁':'gift','🥶':'therm','🥵':'therm','🔥':'therm','🏆':'trophy','📖':'book','🚚':'truck','🛢':'db','🪵':'box','📲':'refresh','🔴':'dot-bad','🟡':'dot-warn','🔵':'dot','🟢':'dot-ok'};
+const AIRE_=/([\u{1F000}-\u{1FAFF}\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF])\uFE0F?/gu,AIRT_=/[\u{1F000}-\u{1FAFF}\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF]/u;
+function aiIco(n){return `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${AIC_[n]||''}</svg>`}
+function aiIcons(){
+ if(typeof document.createTreeWalker!='function')return;
+ const tw=document.createTreeWalker(document.body,4),L=[];let n;
+ while((n=tw.nextNode())){if(AIRT_.test(n.nodeValue))L.push(n)}
+ L.forEach(n=>{const p=n.parentNode;if(!p)return;const t=n.nodeValue;
+  if(/^(OPTION|TEXTAREA|TITLE|SCRIPT|STYLE)$/.test(p.nodeName)){n.nodeValue=t.replace(AIRE_,'');return}
+  const f=document.createDocumentFragment();let last=0,m;AIRE_.lastIndex=0;
+  while((m=AIRE_.exec(t))){f.appendChild(document.createTextNode(t.slice(last,m.index)));const k=(AIE_[m[1]]||'').split('|');
+   if(k[0]){const s=document.createElement('span');if(k[0].startsWith('dot')){s.className='dot '+(k[0].slice(4)||'')}else{s.className='em-i '+(k[1]||'');s.innerHTML=aiIco(k[0])}f.appendChild(s)}last=m.index+m[0].length}
+  f.appendChild(document.createTextNode(t.slice(last)));p.replaceChild(f,n)});
+ document.querySelectorAll('[placeholder],[title]').forEach(e=>['placeholder','title'].forEach(a=>{const v=e.getAttribute(a);if(v&&AIRT_.test(v))e.setAttribute(a,v.replace(AIRE_,'').trim())}))}
+(function(){if(typeof MutationObserver!='function')return;let q=0;const go=()=>{q=0;try{aiIcons()}catch(e){}};
+ const sch=()=>{if(!q){q=1;(window.requestAnimationFrame||setTimeout)(go)}};
+ const st=()=>{try{new MutationObserver(sch).observe(document.body,{childList:true,subtree:true,characterData:true});sch()}catch(e){}};
+ if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',st);else st()})();
+
 /* ---------- الهيكل ---------- */
 let PN='';
 function pnDraw(){const e=$('#pnl');if(!e)return;if(!PN){e.classList.remove('show');e.innerHTML='';document.body.style.overflow='';return}const y=e.scrollTop;document.body.style.overflow='hidden';e.classList.add('show');e.innerHTML=`<div class="pb"><div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="sec" style="margin:0" onclick="closePn()">✕ إغلاق</button></div>${PN=='weigh'?vWeigh():vProg()}</div>`;e.scrollTop=y}
@@ -305,13 +557,13 @@ function render(){
  const _y=window.scrollY,_same=_lt===tab,_ae=document.activeElement,_id=_ae&&_ae.id&&/INPUT|TEXTAREA|SELECT/.test(_ae.tagName)?_ae.id:null,_ss=_id&&_ae.type!='number'&&_ae.type!='date'?[_ae.selectionStart,_ae.selectionEnd]:null;
  document.body.classList.remove('lo');
  const own=role=='owner';
- const tabs=[['home','🏠','المساعد'],['daily','📝','تسجيل اليوم'],['calc','🧮','الحاسبات'],['table','📊','المتابعة'],['stock','📦','المخزن'],['meds','🧪','سجل الأدوية']].concat(own?[['exp','💰','المصاريف'],['wk','👷','العاملين'],['sales','🧾','المبيعات'],['cycles','📈','التقارير']]:[]);
+ const tabs=[['home','🏠','المساعد'],['ai','🤖','مساعد المزرعة'],['daily','📝','تسجيل اليوم'],['calc','🧮','الحاسبات'],['table','📊','المتابعة'],['stock','📦','المخزن'],['meds','🧪','سجل الأدوية']].concat(own?[['exp','💰','المصاريف'],['wk','👷','العاملين'],['sales','🧾','المبيعات'],['cycles','📈','التقارير']]:[]);
  if(!tabs.some(t=>t[0]==tab))tab='daily';
  const PRI=['home','daily','calc','table'],more=tabs.filter(t=>!PRI.includes(t[0]));
  $('#nav').innerHTML=tabs.map(t=>`<button class="${t[0]==tab?'on':''}${PRI.includes(t[0])?'':' mo'}" onclick="go('${t[0]}')"><b>${t[1]}</b>${t[2]}</button>`).join('')+(more.length?`<button id="moreb" class="${more.some(t=>t[0]==tab)?'on':''}" onclick="toggleMore()"><b>☰</b>المزيد</button>`:'');
  $('#sheet').innerHTML=`<div class="sp">${more.map(t=>`<button class="${t[0]==tab?'on':''}" onclick="go('${t[0]}')"><b>${t[1]}</b>${t[2]}</button>`).join('')}</div>`;$('#sheet').classList.remove('show');
  $('#hd').innerHTML=`<h1>${tabs.find(t=>t[0]==tab)[2]}</h1><div><span class="pill">${CLOUD?(own?'مالك':'مهندس'):'وضع تجريبي (محلي)'}</span>${CLOUD?' <button class="sec" style="margin:0" onclick="logout()">خروج</button>':''}</div>`;
- $('#view').innerHTML=({home:vHome,calc:vCalc,daily:vDaily,table:vTableA,meds:vMedsA,exp:vExp,wk:vWk,sales:vSales,stock:vStock,cycles:vCycles})[tab]();document.querySelectorAll('.mr').forEach(paint);
+ $('#view').innerHTML=({home:vHome,ai:vAI,calc:vCalc,daily:vDaily,table:vTableA,meds:vMedsA,exp:vExp,wk:vWk,sales:vSales,stock:vStock,cycles:vCycles})[tab]();document.querySelectorAll('.mr').forEach(paint);
  $('#ph').innerHTML='🐔 مزرعة الفراخ — '+tabs.find(t=>t[0]==tab)[2]+' — '+today();
  pnDraw();
  if(_same){scrollTo(0,_y);if(_id){const n=document.getElementById(_id);if(n){try{n.focus({preventScroll:true});if(_ss)n.setSelectionRange(_ss[0],_ss[1])}catch(e){}}}}else scrollTo(0,0);
@@ -720,13 +972,32 @@ function advice(){const d=days(),L=d[d.length-1],cur=L?L.n+1:0,A=[],own=role=='o
  if(own){const ow=sum(Object.values(custs()),o=>o.m-o.p);if(ow>.5)add(2,'🧾',`فلوس عند التجار ${f0(ow)}`,'',"go('sales')",'الحساب');
   const q=netBase(totExp()+restTotal()),N=q.N,P=S.price,t=q.t;if(P&&N>0&&t>0&&lw){const be=t/(N*P)*1000;if(lw.w>=be)add(2,'💰',`وصلت وزن التعادل ${f0(be)} جم`,'أي بيع دلوقتي بيغطي المصاريف',"go('exp')",'التفاصيل')}}
  return A}
+/* ===== الرئيسية الجديدة: عرض فقط. كل الأرقام من stats() و cpb() الأصلية بدون أي معادلة جديدة ===== */
+function homeX(qs,tk){
+ const own=role=='owner',s=stats();
+ qs=qs.replace(/<\/div>$/,`<button onclick="go('stock')"><b>🌾</b>شراء علف</button></div>`);
+ if(!s.d.length)return qs+tk;
+ const cfg=aic(),L=s.d[s.d.length-1],E=cfg.end,pc=Math.min(100,Math.round(L.n/E*100)),st=vdate(0),NA='<span class="na">بيانات غير كافية</span>';
+ const fx=n=>(Math.round(n*100)/100).toLocaleString('en');
+ const kp=(l,v,c,sub)=>`<div class="kp"><span>${l}</span><b class="${c||''}">${v==null?NA:v}</b>${sub?`<small>${sub}</small>`:''}</div>`;
+ const sn=aiSnap(),F=aiFind(sn,cfg),r7=sn.rows.slice(-7);
+ const prog=`<div class="card"><div class="cph"><b>يوم ${L.n} من ${E}</b><span class="mu">${st?'بداية الدورة: '+esc(st):''}</span></div><div class="cp"><i style="width:${pc}%"></i></div><small class="mu">نهاية الدورة المعتمدة يوم ${E} (إرشادي، من إعدادات المساعد)</small></div>`;
+ const k=[kp('نسبة البقاء',S.chicks?s.liv.toFixed(1)+'%':null),kp('نسبة النفوق',S.chicks?s.mort.toFixed(1)+'%':null,s.mort>5?'bad':''),
+  kp('FCR',s.fcr>0?s.fcr.toFixed(2):null,'',s.fcr>0?esc(s.basis):''),kp('متوسط الوزن',s.avgW>0?f0(s.avgW)+' جم':null),
+  kp('العلف المستهلك',s.feed>0?f0(s.feed)+' كجم':null),kp('علف/فرخة',s.live>0&&s.feed>0?f0(s.feed*1000/s.live)+' جم':null),kp('EPEF',s.epef>0?s.epef.toFixed(0):null)];
+ if(own)k.push(kp('تكلفة الفرخة',s.cost>0&&S.chicks>0?fx(cpb()):null),kp('تكلفة الكيلو',s.ckg>0?fx(s.ckg):null),kp('صافي الربح',s.rev>0?f0(s.net):null,s.rev>0?(s.net<0?'bad':'ok'):'',s.rev>0?'بعد المبيعات المسجلة':''));
+ const top=F.slice(0,3),ai=`<div class="card"><h2>🤖 ملخص مساعد المزرعة</h2>${top.length?top.map(f=>`<div class="tk"><span class="ic">${SEVL[f.sev][0]}</span><div><b>${f.t}</b><small>${f.what}</small></div></div>`).join(''):'<p class="mu">مفيش تنبيهات حسب البيانات الحالية ✅</p>'}<button class="sec" onclick="aiTab('alerts')">كل التنبيهات (${F.length})</button> <button class="sec" onclick="aiTab('plan')">خطة اليوم</button></div>`;
+ const ch=`<div class="card"><h2>تطور الوزن مقارنة بالاستاندر</h2>${s.d.some(e=>e.w)?chart(s.d):'<p class="mu">بيانات غير كافية. سجّل وزنة.</p>'}</div>`;
+ const g=r7.filter(r=>r.g),w7=`<div class="card"><h2>آخر ${r7.length} أيام</h2><p class="mu">نافق: <b>${f0(sum(r7,r=>r.dead))}</b>${g.length>=3?` · متوسط علف/فرخة: <b>${f0(av(g.map(r=>r.g)))} جم</b>`:''}</p><div class="sc"><table class="tb"><tr><th>يوم</th><th>نافق</th><th>علف/فرخة</th><th>وزن</th><th>حرارة</th></tr>${r7.map(r=>`<tr><td>${r.n}</td><td>${r.dead}</td><td>${r.g?f0(r.g):'—'}</td><td>${r.w?f0(r.w):'—'}</td><td>${r.t?'<bdi>'+r.t+'°</bdi>':'—'}</td></tr>`).join('')}</table></div></div>`;
+ return prog+qs+`<h3 class="sh">مؤشرات الأداء</h3><div class="kps">${k.join('')}</div>`+ai+tk+ch+w7}
+
 function vHome(){const A=advice().sort((a,b)=>a.p-b.p),own=role=='owner',s=stats(),G=[[1,'🔴 محتاج تصرف'],[2,'🟡 النهاردة'],[3,'💡 مساعدة وتوقعات']];
  const kp=(l,v,c)=>`<div class="kp"><span>${l}</span><b class="${c||''}">${v}</b></div>`;
  const kps=s.d.length?`<div class="kps">${kp('نافق',s.mort.toFixed(1)+'%',s.mort>5?'bad':'')}${kp('FCR',s.fcr?s.fcr.toFixed(2):'—')}${kp('علف/فرخة',s.live>0?f0(s.feed*1000/s.live)+' جم':'—')}</div>`:'';
  const q=[['daily','📝','سجّل اليوم'],['calc','💧','ماء الدوا','water'],['calc','🌬️','التهوية','vent']].concat(own?[['sales','🧾','بيعة'],['exp','💰','مصروف']]:[]);
  const np=(S.mp||[]).filter(x=>!x.done).length,qs=`<div class="qa">${q.map(x=>`<button onclick="qa('${x[0]}','${x[3]||''}')"><b>${x[1]}</b>${x[2]}</button>`).join('')}<button onclick="openPn('weigh')"><b>⚖️</b>وزنة جديدة</button><button onclick="openPn('prog')"><b>💊</b>برنامج الأدوية${np?' ('+np+')':''}</button></div>`;
  const tk=G.map(([p,h])=>{const l=A.filter(x=>x.p==p);return l.length?`<div class="card"><h2>${h}</h2>${l.map(x=>`<div class="tk p${p}"><span class="ic">${x.ic}</span><div><b>${esc(x.t)}</b>${x.sb?`<small>${esc(x.sb)}</small>`:''}</div>${x.b?`<button class="sec" onclick="${x.act}">${x.b}</button>`:''}</div>`).join('')}</div>`:''}).join('')||'<div class="card"><p class="mu">كله تمام النهاردة ✅</p></div>';
- return hero()+kps+qs+tk+vVac()}
+ return hero()+homeX(qs,tk)+vVac()}
 /* ---------- برنامج الأدوية ومصاريف الفاضل ---------- */
 function feedRest(){const k=fkv(),N=S.chicks||0,tE=N*(k.b+k.n+k.a),tA=eatTotal(),fl=feedLeft(),need=Math.max(0,tE-tA-(fl?Math.max(0,fl.left):0));return{need,cost:need*num(S.feedPrice)/1000}}
 const restTotal=()=>sum(S.rest||[],x=>x.a)+feedRest().cost;
@@ -834,7 +1105,7 @@ function dl(name,txt,type){const a=document.createElement('a');a.href=URL.create
 function backup(){dl('farm-backup-'+today()+'.json',JSON.stringify(S),'application/json')}
 function csv(){let dead=0;const rows=[['يوم','تاريخ','علف كجم','نافق','متبقي','وزن جم','أدوية','تحصين','حرارة','رطوبة']].concat(days().map(e=>{dead+=e.dead;return [e.n,e.date,e.feed,e.dead,S.chicks-dead-soldTo(e.date),e.w||'',e.meds.map(a=>a.name+' '+qf(a.q)+' '+a.u+(a.w?' (سقوة '+a.w+')':'')).join(' + '),e.v||'',e.t||'',e.h||'']}));
  dl('farm-'+today()+'.csv','\ufeff'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}
-function restore(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{Object.assign(S,JSON.parse(r.result));save();render();toast('تم الاسترجاع ✓')}catch(e){toast('الملف غلط')}};r.readAsText(f)}
+function restore(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const D=JSON.parse(r.result);if(!D||typeof D!='object'||Array.isArray(D))throw 0;for(const k of ['days','exp','sales','meds','cycles','feedBuy','wk','pays','wg']){if(D[k]!==undefined&&!Array.isArray(D[k]))throw 0}if(D.chicks!==undefined&&typeof D.chicks!='number')throw 0;if(!confirm('الاسترجاع هيستبدل البيانات الحالية بالنسخة دي. تكمّل؟')){inp.value='';return}Object.assign(S,D);save();render();toast('تم الاسترجاع ✓')}catch(e){toast('الملف غلط أو مش نسخة احتياطية صالحة')}inp.value=''};r.readAsText(f)}
 function stats(){const d=days(),dead=sum(d,e=>e.dead),live=S.chicks-dead,feed=sum(d,e=>e.feed),sk=sum(S.sales,x=>x.k),sb=sum(S.sales,x=>x.c),rev=sum(S.sales,x=>x.k*x.p),cost=totExp(),lw=[...d].reverse().find(e=>e.w),age=d.length?d[d.length-1].n:0;
  const kg=sk>0?sk:(lw?live*lw.w/1000:0),avgW=sk>0&&sb>0?sk/sb*1000:(lw?lw.w:0),fcr=kg>0?feed/kg:0,liv=S.chicks?live/S.chicks*100:0;
  return {d,dead,live,feed,sk,sb,rev,cost,age,kg,avgW,fcr,liv,mort:S.chicks?dead/S.chicks*100:0,ckg:kg>0?cost/kg:0,ap:sk>0?rev/sk:0,net:rev-cost,epef:avgW>0&&fcr>0&&age>0?liv*(avgW/1000)/(age*fcr)*100:0,basis:sk>0?'كيلوات المبيعات':'آخر وزنة × الفراخ الحية'}}
@@ -888,7 +1159,7 @@ function prt(btn,title,land){
  const box=btn.closest('[data-prt]')||btn.closest('.card');if(!box)return toast('مفيش حاجة تتطبع');
  const c=box.cloneNode(true);c.querySelectorAll('.noprint,button,select').forEach(x=>x.remove());
  const css=':root{--or:#0f766e;--od:#0b5d57;--ol:#dff1ed;--mu:#6b7a76;--bd:#e0d9c4;--ok:#15803d;--bad:#d9381e;--tx:#1f2a28}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;padding:16px;font:14px/1.6 Cairo,system-ui,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--tx);background:#fff}h1{font-size:20px;margin:0;color:var(--od)}.dt{color:var(--mu);font-size:12px;margin:2px 0 12px;border-bottom:2px solid var(--or);padding-bottom:8px}h2{font-size:17px;margin:0 0 8px;color:var(--od)}h3{font-size:14px;margin:6px 0;color:var(--od)}.card{border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:12px;break-inside:avoid}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--bd)}.mu{color:var(--mu);font-size:12px}.ok{color:var(--ok)}.bad{color:var(--bad)}.sc{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:11px}th,td{padding:5px 4px;text-align:center;border-bottom:1px solid var(--bd);white-space:normal}th{background:var(--ol);color:var(--od)}tr{break-inside:avoid}svg{max-width:100%}.np{position:sticky;top:0;display:flex;gap:8px;margin:-4px 0 12px;background:#fff;padding:4px 0;z-index:5}.np button{flex:1;padding:12px;border:0;border-radius:10px;background:var(--or);color:#fff;font:inherit;font-weight:800;font-size:15px}.np button.g{background:#e5e7eb;color:var(--tx);flex:none}@page{size:A4 '+(land?'landscape':'portrait')+';margin:10mm}@media print{.np{display:none}body{padding:0}.sc{overflow:visible}}@media(max-width:600px){.cols{grid-template-columns:1fr}}';
- const doc='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet"><style>'+css+'</style></head><body><div class="np"><button onclick="print()">🖨️ طباعة / حفظ PDF</button><button class="g" onclick="window.close()">✕</button></div><h1>🐔 '+esc(title)+'</h1><div class="dt">'+today()+'</div>'+c.innerHTML+'<script>addEventListener("load",function(){setTimeout(function(){try{print()}catch(e){}},700)})<\/script></body></html>';
+ const doc='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet"><style>'+css+'</style></head><body><div class="np"><button onclick="print()">🖨️ طباعة / حفظ PDF</button><button class="g" onclick="window.close()">✕</button></div><h1>'+esc(title)+'</h1><div class="dt">'+today()+'</div>'+c.innerHTML+'<script>addEventListener("load",function(){setTimeout(function(){try{print()}catch(e){}},700)})<\/script></body></html>';
  let w=null;try{w=window.open('','_blank')}catch(e){}
  if(w){w.document.open();w.document.write(doc);w.document.close();return}
  try{const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';f.srcdoc=doc;f.onload=()=>setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){prtDl(doc,title)}setTimeout(()=>f.remove(),60000)},800);document.body.appendChild(f)}catch(e){prtDl(doc,title)}
