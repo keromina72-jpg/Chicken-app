@@ -205,6 +205,16 @@ svg [stroke="#0f766e"]{stroke:#166534}svg [fill="#0f766e"]{fill:#166534}svg [str
 [style*="color:#0f766e"]{color:#166534!important}[style*="color:#8a7767"]{color:#64748b!important}
 @media(max-width:820px){aside{border:0!important;border-top:1px solid var(--bd)!important;border-radius:0!important;box-shadow:none!important}#nav button{font-size:11px;padding:6px 2px!important}#nav button b{font-size:20px}#nav button.on{box-shadow:inset 0 2px 0 var(--or)!important}.hero .big{font-size:26px!important}}
 @media(max-width:820px){aside .brand{display:none!important}}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.cmp th,.cmp td{padding:9px 10px;text-align:center;border-bottom:1px solid var(--bd);white-space:nowrap;min-width:88px}
+.cmp th{background:var(--ol);color:var(--od);font-weight:800;vertical-align:top}
+.cmp td:first-child,.cmp th:first-child{position:sticky;right:0;z-index:1;background:var(--card,#fff);text-align:right;font-weight:700;min-width:118px;border-left:1px solid var(--bd)}
+.cmp th:first-child{background:var(--ol);z-index:2}
+.cmp tr.grp td{background:var(--ol);color:var(--od);font-weight:800;font-size:12px;text-align:right;position:static;border-left:0}
+.cmp tr.net td{font-size:15px;font-weight:800}
+.cmp td.bst{background:#dcfce7;color:#166534;font-weight:800}.cmp td.wst{color:#b91c1c;font-weight:700}
+.cysel{width:auto!important;display:inline-block;margin:0 8px;padding:4px 10px!important;font-size:13px!important;font-weight:700;color:var(--od);background:var(--ol);border:1.5px solid var(--or)!important;border-radius:99px!important;vertical-align:middle}
+.cysel-t{display:inline-block;margin:0 8px;padding:3px 10px;font-size:13px;font-weight:700;color:var(--od);background:var(--ol);border-radius:99px;vertical-align:middle}
 @media print{.i{stroke:#000}}
 </style>
 </head>
@@ -554,7 +564,7 @@ let PN='';
 function pnDraw(){const e=$('#pnl');if(!e)return;if(!PN){e.classList.remove('show');e.innerHTML='';document.body.style.overflow='';return}const y=e.scrollTop;document.body.style.overflow='hidden';e.classList.add('show');e.innerHTML=`<div class="pb"><div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="sec" style="margin:0" onclick="closePn()">✕ إغلاق</button></div>${PN=='weigh'?vWeigh():vProg()}</div>`;e.scrollTop=y}
 function openPn(k){if(k=='weigh'&&!WD.edit&&!WD.date)WD=wdNew(WD.mode);PN=k;pnDraw();$('#pnl').scrollTop=0}
 function closePn(){if(PN=='weigh'&&WD.edit)WD=wdNew(WD.mode);PN='';pnDraw()}
-function go(t){PN='';if(t!='daily')DN=null;if(t!='table'&&t!='meds')ARC=null;tab=t;render()}
+function go(t){PN='';if(t!='daily')DN=null;if(t!='table'&&t!='meds')ARC=null;if(t!='exp')EXC=null;tab=t;render()}
 function toggleMore(){$('#sheet').classList.toggle('show')}
 let _lt=null;
 function render(){
@@ -566,7 +576,7 @@ function render(){
  const PRI=['home','daily','calc','table'],more=tabs.filter(t=>!PRI.includes(t[0]));
  $('#nav').innerHTML=tabs.map(t=>`<button class="${t[0]==tab?'on':''}${PRI.includes(t[0])?'':' mo'}" onclick="go('${t[0]}')"><b>${t[1]}</b>${t[2]}</button>`).join('')+(more.length?`<button id="moreb" class="${more.some(t=>t[0]==tab)?'on':''}" onclick="toggleMore()"><b>☰</b>المزيد</button>`:'');
  $('#sheet').innerHTML=`<div class="sp">${more.map(t=>`<button class="${t[0]==tab?'on':''}" onclick="go('${t[0]}')"><b>${t[1]}</b>${t[2]}</button>`).join('')}</div>`;$('#sheet').classList.remove('show');
- $('#hd').innerHTML=`<h1>${tabs.find(t=>t[0]==tab)[2]}</h1><div><span class="pill">${CLOUD?(own?'مالك':'مهندس'):'وضع تجريبي (محلي)'}</span>${CLOUD?' <button class="sec" style="margin:0" onclick="logout()">خروج</button>':''}</div>`;
+ $('#hd').innerHTML=`<h1>${tabs.find(t=>t[0]==tab)[2]}${tab=='exp'?expSel():''}</h1><div><span class="pill">${CLOUD?(own?'مالك':'مهندس'):'وضع تجريبي (محلي)'}</span>${CLOUD?' <button class="sec" style="margin:0" onclick="logout()">خروج</button>':''}</div>`;
  $('#view').innerHTML=({home:vHome,ai:vAI,calc:vCalc,daily:vDaily,table:vTableA,meds:vMedsA,exp:vExp,wk:vWk,sales:vSales,stock:vStock,cycles:vCycles})[tab]();document.querySelectorAll('.mr').forEach(paint);
  $('#ph').innerHTML='🐔 مزرعة الفراخ — '+tabs.find(t=>t[0]==tab)[2]+' — '+today();
  pnDraw();
@@ -891,7 +901,21 @@ function feedLink(x,o){const L=S.feedBuy.find(b=>b.e&&b.e==x.id),k=num(o.fk);if(
 const feedChk=o=>{if(o.c=='feed'&&num(o.fk)>0&&!o.ft){toast('اختار نوع العلف (بادي / نامي / ناهي)');return false}return true}
 function expAdd(){zf('مصروف جديد',EXF(),o=>{const a=num(o.a);if(!a){toast('اكتب المبلغ');return false}if(!feedChk(o))return false;const x={id:String(Date.now()),n:o.n.trim()||CAT[o.c][1],a,c:o.c,d:o.d||today()};S.exp.push(x);feedLink(x,o);save();render();if(o.c=='feed'&&num(o.fk)>0)toast('اتسجل مصروف وانضاف للمخزن 📦')},'إضافة')}
 function expEd(i){const x=S.exp[i];if(!x)return;zf('تعديل مصروف',EXF(x),o=>{const a=num(o.a);if(!a){toast('اكتب المبلغ');return false}if(!feedChk(o))return false;if(!x.id)x.id=String(Date.now());x.n=o.n.trim()||CAT[o.c][1];x.a=a;x.c=o.c;x.d=o.d||x.d;feedLink(x,o);save();render()})}
-function vExp(){const t=totExp(),tm=sum(S.sales,x=>x.k*x.p),labels=Object.values(CAT).map(v=>v[1]);
+function expSel(){const L=S.cycles.map((c,i)=>({c,i})).filter(o=>o.c&&(o.c.cb||o.c.ex));if(EXC!=null&&!S.cycles[EXC])EXC=null;
+ if(!L.length)return '<span class="cysel-t">الدورة الحالية</span>';
+ return `<select class="cysel" onchange="setExc(this.value)"><option value="">الدورة الحالية</option>${L.map(o=>`<option value="${o.i}"${EXC===o.i?' selected':''}>${esc(o.c.nm)}${o.c.from?' — '+esc(o.c.from.slice(0,7)):''}</option>`).join('')}</select>`}
+function setExc(v){EXC=v===''?null:+v;render()}
+function vExp(){if(EXC!=null&&S.cycles[EXC])return vExpOld(S.cycles[EXC]);return vExpCur()}
+function vExpOld(c){const cb=c.cb||null,t=c.ex||0,k=cyc(c),kp=(l,v,cl)=>`<div class="kp"><span>${l}</span><b class="${cl||''}">${v}</b></div>`,labels=Object.values(CAT).map(v=>v[1]);
+ const br=cb?Object.keys(CAT).filter(x=>cb[x]>0).sort((a,b)=>cb[b]-cb[a]).map(x=>`<div class="li"><span>${CAT[x][0]} ${CAT[x][1]}</span><b>${f0(cb[x])}${t>0?` <small class="mu">(${(cb[x]/t*100).toFixed(0)}%)</small>`:''}</b></div>`).join(''):'';
+ const ex=c.snap&&c.snap.exp?c.snap.exp:[];
+ const items=ex.slice().sort((a,b)=>(b.d||'').localeCompare(a.d||'')).map(x=>{const ct=catOf(x),nt=labels.includes(x.n)?'':x.n;return `<div class="rw" style="cursor:default"><div class="ic">${CAT[ct][0]}</div><div class="gw"><b>${esc(nt||CAT[ct][1])}</b><small class="mu">${esc(x.d||'')} · ${CAT[ct][1]}</small></div><b>${f0(x.a)}</b></div>`}).join('');
+ const info=[c.co?'🐥 '+esc(c.co):'',c.cp?'سعر الكتكوت '+c.cp.toFixed(2):'',c.from?esc(c.from)+(c.to?' ← '+esc(c.to):''):''].filter(Boolean).join(' · ');
+ return `<div><div class="card arc on" style="padding:12px"><p class="mu" style="margin:0">📖 بتتفرج على مصاريف <b>${esc(c.nm)}</b> (دورة مقفولة — للاطلاع بس).</p>${info?`<p class="mu" style="margin:6px 0 0">${info}</p>`:''}</div>
+<div class="kps">${kp('إجمالي المصاريف',f0(t))}${c.ch?kp('الكتاكيت',f0(c.ch)):''}${c.ch&&t>0?kp('تكلفة الفرخة',k.cpb.toFixed(2)):''}${c.tm?kp('المبيعات',f0(c.tm)):''}${c.tm?kp('الصافي',f0(c.net),c.net>=0?'ok':'bad'):''}</div>
+${br?`<div class="card"><h2>التفنيد حسب النوع</h2>${br}</div>`:''}
+${items?`<div class="card"><h2>بنود المصاريف (${ex.length})</h2>${items}</div>`:`<div class="card"><p class="mu" style="margin:0">${cb?'تفاصيل البنود واحد واحد مش محفوظة للدورة دي (اتقفلت قبل ما التطبيق يحفظها) — اللي فوق هو التفنيد حسب النوع.':'الدورة دي مضافة يدوي، فيها إجمالي المصاريف بس.'}</p></div>`}</div>`}
+function vExpCur(){const t=totExp(),tm=sum(S.sales,x=>x.k*x.p),labels=Object.values(CAT).map(v=>v[1]);
  const L=S.exp.map((x,i)=>({x,i})).filter(o=>EF=='all'||catOf(o.x)==EF).sort((p,q)=>(q.x.d||'').localeCompare(p.x.d||''));
  const pr=['all',...Object.keys(CAT).filter(k=>S.exp.some(x=>catOf(x)==k))];if(!pr.includes(EF))EF='all';
  const chips=`<div class="chips">${pr.map(k=>`<button class="chip ${k==EF?'on':''}" onclick="EF='${k}';render()">${k=='all'?'الكل':CAT[k][0]+' '+CAT[k][1]}</button>`).join('')}</div>`;
@@ -1114,9 +1138,9 @@ function stats(){const d=days(),dead=sum(d,e=>e.dead),live=S.chicks-dead,feed=su
  const kg=sk>0?sk:(lw?live*lw.w/1000:0),avgW=sk>0&&sb>0?sk/sb*1000:(lw?lw.w:0),fcr=kg>0?feed/kg:0,liv=S.chicks?live/S.chicks*100:0;
  return {d,dead,live,feed,sk,sb,rev,cost,age,kg,avgW,fcr,liv,mort:S.chicks?dead/S.chicks*100:0,ckg:kg>0?cost/kg:0,ap:sk>0?rev/sk:0,net:rev-cost,epef:avgW>0&&fcr>0&&age>0?liv*(avgW/1000)/(age*fcr)*100:0,basis:sk>0?'كيلوات المبيعات':'آخر وزنة × الفراخ الحية'}}
 /* ---------- أرشيف الدورات المقفولة: جدول المتابعة وسجل الأدوية بتاعها ---------- */
-let ARC=null;
+let ARC=null,EXC=null;
 function mkSnap(X){const cl=a=>(a||[]).map(o=>{const c=JSON.parse(JSON.stringify(o));['_i','_o','alive','pres','rem','cf'].forEach(k=>delete c[k]);return c});
- return {days:cl(X.days),wg:cl(X.wg),sales:cl(X.sales),chicks:+X.chicks||0,start:(X.cfg&&X.cfg.start)||'',fk:X.fk?JSON.parse(JSON.stringify(X.fk)):null,feedBuy:cl(X.feedBuy),mp:cl((X.mp||[]).filter(x=>x.done))}}
+ return {days:cl(X.days),wg:cl(X.wg),sales:cl(X.sales),exp:cl(X.exp),chicks:+X.chicks||0,start:(X.cfg&&X.cfg.start)||'',fk:X.fk?JSON.parse(JSON.stringify(X.fk)):null,feedBuy:cl(X.feedBuy),mp:cl((X.mp||[]).filter(x=>x.done))}}
 const arcList=()=>S.cycles.map((c,i)=>({c,i})).filter(o=>o.c&&o.c.snap);
 function arcOk(){return ARC!=null&&S.cycles[ARC]&&S.cycles[ARC].snap}
 function setArc(v){ARC=v===''?null:+v;render()}
@@ -1151,7 +1175,7 @@ function closeCycle(){const d=days();if(!d.length)return toast('مفيش دور�
  const nm=$('#cn').value.trim()||('دورة '+(S.cycles.length+1)),st=stats(),cb=breakdown(),fl=feedLeft(),fz=feedStock(),keep=[];
  
  backup();
- S.cycles.push({nm,from:d[0].date,to:d[d.length-1].date,ch:S.chicks,dead:st.dead,feed:st.feed,ex:st.cost,tk:st.sk,tm:st.rev,net:st.rev-st.cost,cb,sb:st.sb,age:st.age,snap:mkSnap(S)});
+ S.cycles.push({nm,from:d[0].date,to:d[d.length-1].date,ch:S.chicks,dead:st.dead,feed:st.feed,ex:st.cost,tk:st.sk,tm:st.rev,net:st.rev-st.cost,cb,sb:st.sb,age:st.age,co:($('#cco')?$('#cco').value.trim():''),cp:num($('#ccp')?$('#ccp').value:''),snap:mkSnap(S)});
  S.days=[];S.wg=[];S.exp=[];S.sales=[];S.pays=[];S.chicks=0;S.mp=(S.mp||[]).filter(x=>!x.done);S.wk.forEach(w=>{if(w.st!='صفي')w.cs=today()});(S.wh||[]).forEach(r=>r.cl=1);{const keepF=fz.rows.filter(o=>o.left>0.5).map(o=>({k:o.left,t:o.c,d:today()})),rest=(fl?fl.left:0)-sum(keepF,x=>x.k);if(rest>0.5)keepF.push({k:rest,d:today()});S.feedBuy=keepF}
  save();toast('اتقفلت ✓ ونزلت نسخة احتياطية');render()}
 function bars(items,fmt){const n=items.length,vs=items.map(i=>i.v),mx=Math.max(0,...vs),mn=Math.min(0,...vs),rg=(mx-mn)||1,top=24,h=90,y0=top+mx/rg*h,bw=Math.min(44,240/n),st=280/n;
@@ -1177,11 +1201,13 @@ function vRep(){const s=stats();
 <div><h3>الحسابات</h3>${row('إجمالي المصاريف',f0(s.cost))}${row('تكلفة الفرخة (على الحية)',N?cpb().toFixed(2):'—')}${row('تكلفة الكيلو',s.ckg?s.ckg.toFixed(2):'—')}${row('إجمالي المبيعات',f0(s.rev))}${row('متوسط سعر بيع الكيلو',sold?s.ap.toFixed(2):'—')}${sold?row('الصافي',f0(s.net),s.net>=0?'ok':'bad')+row('ربح الفرخة (على الحية)',N?(s.net/surv()).toFixed(2):'—')+row('ربح الكيلو',(s.net/s.sk).toFixed(2)):row('الصافي','لسه مفيش مبيعات')}</div></div>
 <p class="mu">FCR = العلف المستهلك ÷ الكيلوات (الأساس: ${s.basis}). بيبقى أدق بعد بيع الدورة كلها. EPEF = (نسبة الحياة % × الوزن كجم) ÷ (العمر × FCR) × 100 — كل ما زاد أحسن.</p></div>`}
 function cyc(c){const kg=c.tk||0,lv=(c.ch-c.dead)>0?c.ch-c.dead:c.ch;return {cpb:lv>0?c.ex/lv:0,fcr:kg>0?c.feed/kg:0,ckg:kg>0?c.ex/kg:0,pb:c.ch?c.net/((c.ch-c.dead)>0?c.ch-c.dead:c.ch):0,mort:c.ch?c.dead/c.ch*100:0}}
-function cycForm(c){return [['nm','اسم الدورة','text',c?c.nm:''],['f','بدأت امتى (اختياري)','date',c?c.from:''],['t','خلصت امتى (اختياري)','date',c?c.to:''],['ch','عدد الكتاكيت','number',c?c.ch:''],['co','شركة الكتاكيت','text',c?c.co||'':''],['cp','سعر الكتكوت (جنيه)','number',c&&c.cp?c.cp:''],['dead','النافق (عدد)','number',c&&c.dead?c.dead:''],['feed','العلف المستهلك (كجم)','number',c&&c.feed?c.feed:''],['ex','إجمالي المصاريف','number',c&&c.ex?c.ex:''],['tk','كيلوات المبيعات (كجم)','number',c&&c.tk?c.tk:''],['tm','إجمالي المبيعات (جنيه)','number',c&&c.tm?c.tm:''],['bp','سعر البورصة وقت البيع (جنيه/كجم)','number',c&&c.bp?c.bp:'']]}
+function cycForm(c){return [['nm','اسم الدورة','text',c?c.nm:''],['f','بدأت امتى (اختياري)','date',c?c.from:''],['t','خلصت امتى (اختياري)','date',c?c.to:''],['ch','عدد الكتاكيت','number',c?c.ch:''],['co','شركة الكتاكيت','text',c?c.co||'':''],['cp','سعر الكتكوت (جنيه)','number',c&&c.cp?c.cp:''],['dead','النافق (عدد)','number',c&&c.dead?c.dead:''],['feed','العلف المستهلك (كجم)','number',c&&c.feed?c.feed:''],['ex','إجمالي المصاريف','number',c&&c.ex?c.ex:''],['tk','كيلوات المبيعات (كجم)','number',c&&c.tk?c.tk:''],['tm','إجمالي المبيعات (جنيه)','number',c&&c.tm?c.tm:''],['bp','سعر البيع / البورصة (جنيه/كجم) — فاضي = متوسط البيع','number',c&&c.bp?c.bp:'']]}
 function cycFill(o,c){const ch=num(o.ch),dead=num(o.dead);if(!(ch>0)){toast('اكتب عدد الكتاكيت');return false}if(dead>ch){toast('النافق أكبر من عدد الكتاكيت');return false}
  c.nm=o.nm.trim()||('دورة '+(S.cycles.length+(c.man&&S.cycles.includes(c)?0:1)));c.from=o.f||'';c.to=o.t||'';c.ch=ch;c.dead=dead;c.feed=num(o.feed);c.ex=num(o.ex);c.tk=num(o.tk);c.tm=num(o.tm);c.co=(o.co||'').trim();c.cp=num(o.cp);c.bp=num(o.bp);c.net=c.tm-c.ex;c.man=1;c.age=c.from&&c.to?Math.max(0,Math.round((Date.parse(c.to)-Date.parse(c.from))/864e5)):0;return true}
 function cycAdd(){zf('إضافة دورة سابقة (ملخص)',cycForm(),o=>{const c={};if(!cycFill(o,c))return false;backup();S.cycles.push(c);S.cycles.sort((a,b)=>(a.from||'')<(b.from||'')?-1:(a.from||'')>(b.from||'')?1:0);save();toast('اتضافت الدورة ✓');render()},'إضافة')}
-function cycEd(i){const c=S.cycles[i];if(!c||!c.man)return;zf('تعديل '+c.nm,cycForm(c),o=>{if(!cycFill(o,c))return false;S.cycles.sort((a,b)=>(a.from||'')<(b.from||'')?-1:(a.from||'')>(b.from||'')?1:0);save();render()})}
+function cycEd(i){const c=S.cycles[i];if(!c)return;
+ if(c.man)return zf('تعديل '+c.nm,cycForm(c),o=>{if(!cycFill(o,c))return false;S.cycles.sort((a,b)=>(a.from||'')<(b.from||'')?-1:(a.from||'')>(b.from||'')?1:0);save();render()});
+ zf('تعديل '+c.nm,[['nm','اسم الدورة','text',c.nm],['co','شركة الكتاكيت','text',c.co||''],['cp','سعر الكتكوت (جنيه)','number',c.cp||''],['bp','سعر البيع / البورصة (جنيه/كجم)','number',c.bp||(c.tk>0?+(c.tm/c.tk).toFixed(2):'')]],o=>{c.nm=o.nm.trim()||c.nm;c.co=o.co.trim();c.cp=num(o.cp);c.bp=num(o.bp);save();render()})}
 function cycDel(i){const c=S.cycles[i];if(!c||!c.man)return;if(!confirm('تمسح دورة '+c.nm+'؟'))return;S.cycles.splice(i,1);save();render()}
 function yrSet(w,v){S.yr=S.yr||{};S.yr[w]=v;save();render()}
 function vYear(){const C=S.cycles;
@@ -1197,18 +1223,30 @@ function vYear(){const C=S.cycles;
  return `<div class="card"><h2>ملخص سنوي</h2><p class="mu noprint">اختار أول دورة وآخر دورة في السنة بتاعتك، والحسابات هتتجمع على كل الدورات اللي بينهم.</p>
 <div class="noprint" style="display:flex;gap:8px"><label style="flex:1">من دورة<select onchange="yrSet('a',this.value)">${opt(C[a].id)}</select></label><label style="flex:1">إلى دورة<select onchange="yrSet('b',this.value)">${opt(C[b].id)}</select></label></div>
 <div class="cols" style="margin-top:12px"><div><h3>الإنتاج</h3>${row('عدد الدورات',R.length)}${row('الفترة',per)}${row('الكتاكيت',f0(ch0))}${row('متوسط سعر الكتكوت',cpAvg?cpAvg.toFixed(2):'—')}${row('النافق',f0(dead)+' ('+(ch0?dead/ch0*100:0).toFixed(1)+'%)')}${row('الفراخ الحية',f0(live))}${row('علف مستهلك',f0(feed)+' كجم')}${row('كيلوات المبيعات',f0(tk)+' كجم')}${row('FCR',fcr?fcr.toFixed(2):'—')}${row('متوسط عمر الدورة',avgAge?Math.round(avgAge)+' يوم':'—')}</div>
-<div><h3>الحسابات</h3>${row('إجمالي المصاريف',f0(ex))}${row('إجمالي المبيعات',f0(tm))}${row('صافي الربح',f0(net),net>=0?'ok':'bad')}${row('متوسط الربح للدورة',f0(net/R.length),net>=0?'ok':'bad')}${row('تكلفة الفرخة (على الحية)',live>0?(ex/live).toFixed(2):'—')}${row('ربح الفرخة (على الحية)',live>0?(net/live).toFixed(2):'—')}${row('تكلفة الكيلو',ckg?ckg.toFixed(2):'—')}${row('متوسط سعر بيع الكيلو',tk>0?(tm/tk).toFixed(2):'—')}${row('متوسط سعر البورصة',bpAvg?bpAvg.toFixed(2):'—')}${row('ربح الكيلو',kk>0?pkg.toFixed(2):'—')}</div></div>
+<div><h3>الحسابات</h3>${row('إجمالي المصاريف',f0(ex))}${row('إجمالي المبيعات',f0(tm))}${row('صافي الربح',f0(net),net>=0?'ok':'bad')}${row('متوسط الربح للدورة',f0(net/R.length),net>=0?'ok':'bad')}${row('تكلفة الفرخة (على الحية)',live>0?(ex/live).toFixed(2):'—')}${row('ربح الفرخة (على الحية)',live>0?(net/live).toFixed(2):'—')}${row('تكلفة الكيلو',ckg?ckg.toFixed(2):'—')}${row('متوسط سعر بيع الكيلو',tk>0?(tm/tk).toFixed(2):'—')}${row('ربح الكيلو',kk>0?pkg.toFixed(2):'—')}</div></div>
 ${R.length>1?`<div class="li"><span>🏆 أحسن دورة</span><b class="ok">${esc(best[0].nm)} — ${f0(best[0].net)}</b></div><div class="li"><span>📉 أضعف دورة</span><b class="${best[best.length-1].net>=0?'ok':'bad'}">${esc(best[best.length-1].nm)} — ${f0(best[best.length-1].net)}</b></div>`:''}
 <p class="mu">الدورات المحسوبة: ${R.map(c=>esc(c.nm)).join('، ')}.</p><button class="sec noprint" onclick="prt(this,'ملخص سنوي')">🖨️ طباعة / حفظ PDF</button></div>`}
+function spr(c){return c.bp>0?c.bp:(c.tk>0?c.tm/c.tk:0)}
 function vCmp(){if(!S.cycles.length)return '<div class="card"><h2>مقارنة الدورات</h2><p class="mu">لسه مفيش دورات مقفولة.</p></div>';
- const L=S.cycles.map((c,i)=>({c,k:cyc(c),i})),ks=Object.keys(CAT),ch=(t,f,fm)=>`<div class="card"><h2>${t}</h2>${bars(L.map(o=>({l:o.c.nm,v:f(o)})),fm)}</div>`;
- return `<div data-prt="1"><div class="card"><h2>مقارنة الدورات</h2><div class="sc"><table><tr><th>الدورة</th><th>من</th><th>إلى</th><th>كتاكيت</th><th>شركة الكتاكيت</th><th>سعر الكتكوت</th><th>نافق%</th><th>FCR</th><th>تكلفة الكيلو</th><th>تكلفة الفرخة</th><th>مصاريف</th><th>مبيعات</th><th>سعر البورصة</th><th>سعر بيعي للكيلو</th><th>صافي</th><th>ربح/فرخة</th><th class="noprint"></th></tr>${L.map(o=>{const c=o.c,k=o.k;return `<tr><td>${esc(c.nm)}</td><td>${esc(c.from)}</td><td>${esc(c.to)}</td><td>${f0(c.ch)}</td><td>${esc(c.co||'—')}</td><td>${c.cp?c.cp.toFixed(2):'—'}</td><td>${k.mort.toFixed(1)}</td><td>${k.fcr?k.fcr.toFixed(2):'—'}</td><td>${k.ckg?k.ckg.toFixed(2):'—'}</td><td>${k.cpb?k.cpb.toFixed(2):'—'}</td><td>${f0(c.ex)}</td><td>${f0(c.tm)}</td><td>${c.bp?c.bp.toFixed(2):'—'}</td><td>${c.tk>0?(c.tm/c.tk).toFixed(2):'—'}</td><td class="${c.net>=0?'ok':'bad'}">${f0(c.net)}</td><td>${k.pb.toFixed(2)}</td><td class="noprint" style="white-space:nowrap">${c.snap?`<button class="x" style="color:#0f766e" onclick="arcOpen(${o.i})">📂</button>`:''}${c.man?`<button class="x" style="color:#0f766e" onclick="cycEd(${o.i})">✏️</button><button class="x" onclick="cycDel(${o.i})">✕</button>`:''}</td></tr>`}).join('')}</table></div></div>
+ const L=S.cycles.map((c,i)=>({c,k:cyc(c),i})),ks=Object.keys(CAT),ch=(t,f,fm)=>`<div class="card"><h2>${t}</h2>${bars(L.map(o=>({l:o.c.nm,v:f(o)})),fm)}</div>`,fx=d=>v=>v.toFixed(d);
+ const R=[['g','بيانات الدورة'],['من',o=>o.c.from||'','t'],['إلى',o=>o.c.to||'','t'],['عدد الكتاكيت',o=>o.c.ch,f0],['شركة الكتاكيت',o=>o.c.co||'','t'],['سعر الكتكوت (جنيه)',o=>o.c.cp||0,fx(2)],
+  ['g','الإنتاج'],['نسبة النافق %',o=>o.k.mort,fx(1),'lo'],['معامل التحويل FCR',o=>o.k.fcr,fx(2),'lo'],
+  ['g','التكلفة'],['إجمالي المصاريف',o=>o.c.ex,f0],['تكلفة الكيلو',o=>o.k.ckg,fx(2),'lo'],['تكلفة الفرخة',o=>o.k.cpb,fx(2),'lo'],
+  ['g','المبيعات'],['إجمالي المبيعات',o=>o.c.tm,f0],['سعر البيع / البورصة (جنيه/كجم)',o=>spr(o.c),fx(2),'hi'],
+  ['g','النتيجة'],['صافي الربح',o=>o.c.net,f0,'hi','net'],['ربح الفرخة',o=>o.k.pb,fx(2),'hi']];
+ const head=`<tr><th>البند</th>${L.map(o=>`<th>${esc(o.c.nm)}<div class="noprint" style="white-space:nowrap;margin-top:2px">${o.c.snap?`<button class="x" style="color:#0f766e" onclick="arcOpen(${o.i})">📂</button>`:''}<button class="x" style="color:#0f766e" onclick="cycEd(${o.i})">✏️</button>${o.c.man?`<button class="x" onclick="cycDel(${o.i})">✕</button>`:''}</div></th>`).join('')}</tr>`;
+ const body=R.map(r=>{if(r[0]=='g')return `<tr class="grp"><td colspan="${L.length+1}">${r[1]}</td></tr>`;
+  const [lb,f,fm,md,sp]=r;
+  if(fm=='t')return `<tr><td>${lb}</td>${L.map(o=>`<td>${esc(f(o))||'—'}</td>`).join('')}</tr>`;
+  const has=v=>typeof v=='number'&&isFinite(v)&&(v!=0||sp=='net'),vs=L.map(o=>f(o)).filter(has),mx=Math.max(...vs),mn=Math.min(...vs),two=vs.length>1&&mx!=mn;
+  return `<tr class="${sp||''}"><td>${lb}</td>${L.map(o=>{const v=f(o);if(!has(v))return '<td>—</td>';let cl='';if(sp=='net')cl=v>=0?'ok':'bad';if(two&&md){const bt=md=='hi'?mx:mn,wt=md=='hi'?mn:mx;if(v==bt)cl+=' bst';else if(v==wt)cl+=' wst'}return `<td class="${cl}">${fm(v)}</td>`}).join('')}</tr>`}).join('');
+ return `<div data-prt="1"><div class="card"><h2>مقارنة الدورات</h2><p class="mu noprint" style="margin:0 0 8px">🟢 الأفضل · 🔴 الأضعف في كل بند. اسحب الجدول يمين وشمال لو الدورات كتير.</p><div class="sc"><table class="cmp">${head}${body}</table></div></div>
 <div class="cols">${ch('صافي الربح',o=>o.c.net,f0)}${ch('تكلفة الكيلو',o=>o.k.ckg,v=>v.toFixed(1))}${ch('تكلفة الفرخة',o=>o.k.cpb,v=>v.toFixed(1))}${ch('معامل التحويل FCR',o=>o.k.fcr,v=>v.toFixed(2))}${ch('نسبة النافق %',o=>o.k.mort,v=>v.toFixed(1))}</div>
-${L.some(o=>o.c.cb)?`<div class="card"><h2>تفنيد مصاريف الدورات</h2><div class="sc"><table><tr><th>الدورة</th>${ks.map(k=>`<th>${CAT[k][0]} ${CAT[k][1]}</th>`).join('')}</tr>${L.filter(o=>o.c.cb).map(o=>`<tr><td>${esc(o.c.nm)}</td>${ks.map(k=>`<td>${o.c.cb[k]?f0(o.c.cb[k]):'—'}</td>`).join('')}</tr>`).join('')}</table></div></div>`:''}
+${L.some(o=>o.c.cb)?`<div class="card"><h2>تفنيد مصاريف الدورات</h2><div class="sc"><table class="cmp"><tr><th>الدورة</th>${ks.map(k=>`<th>${CAT[k][0]} ${CAT[k][1]}</th>`).join('')}</tr>${L.filter(o=>o.c.cb).map(o=>`<tr><td>${esc(o.c.nm)}</td>${ks.map(k=>`<td>${o.c.cb[k]?f0(o.c.cb[k]):'—'}</td>`).join('')}</tr>`).join('')}</table></div></div>`:''}
 <button class="sec noprint" onclick="prt(this,'مقارنة الدورات',1)">🖨️ طباعة / حفظ PDF</button></div>`}
 function vCycles(){
 return `<div data-prt="1">${vRep()}${vBreak(1)}${salesTbl(1)}</div>
-<div class="cols noprint"><div class="card"><h2>قفل الدورة</h2><p class="mu">بتحفظ ملخص الدورة وتنزل نسخة احتياطية تلقائي، وتبدأ دورة جديدة. الأدوية بتفضل في المخزن، وباقي العلف ورصيد العاملين بيتنقلوا للدورة الجديدة.</p><label>اسم الدورة<input id="cn" placeholder="دورة ${S.cycles.length+1}"></label><button class="pri" onclick="closeCycle()">قفل الدورة وبدء جديدة</button></div>
+<div class="cols noprint"><div class="card"><h2>قفل الدورة</h2><p class="mu">بتحفظ ملخص الدورة وتنزل نسخة احتياطية تلقائي، وتبدأ دورة جديدة. الأدوية بتفضل في المخزن، وباقي العلف ورصيد العاملين بيتنقلوا للدورة الجديدة.</p><label>اسم الدورة<input id="cn" placeholder="دورة ${S.cycles.length+1}"></label><label>شركة الكتاكيت (اختياري)<input id="cco"></label><label>سعر الكتكوت (اختياري)<input id="ccp" type="text" data-n="1" inputmode="decimal"></label><button class="pri" onclick="closeCycle()">قفل الدورة وبدء جديدة</button></div>
 <div class="card"><h2>نسخة احتياطية</h2><button class="sec" onclick="backup()">تحميل نسخة (JSON)</button> <button class="sec" onclick="csv()">تصدير الدورة الحالية (Excel)</button><h3>استرجاع نسخة</h3><input type="file" accept=".json" onchange="restore(this)"></div></div>
 ${arcCard()}
 <div class="card noprint"><h2>دورة سابقة (إدخال يدوي)</h2><p class="mu">لو عندك دورات قديمة مش متسجلة في التطبيق، ضيفها بملخصها بس (الكتاكيت، النافق، العلف، المصاريف، المبيعات) وهتظهر في المقارنة.</p><button class="pri" onclick="cycAdd()">＋ إضافة دورة سابقة</button></div>
